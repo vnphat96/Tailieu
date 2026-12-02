@@ -4,16 +4,22 @@
 \subsubsection{Góc giữa hai vectơ: }
 \begin{enumerate}[\iconMT]
     \item \indam{Cách dựng:} \immini{Cho hai vectơ $\overrightarrow{a}$ và $\overrightarrow{b}$ đều khác vectơ $\overrightarrow{0}$. Từ một điểm $O$ bất kì ta vẽ $\overrightarrow{OA}=\overrightarrow{a}$ và $\overrightarrow{OB}=\overrightarrow{b}$. Góc $\widehat{AOB}$ với số đo từ $0^\circ$ đến $180^\circ$ được gọi là góc giữa hai vectơ $\overrightarrow{a}$ và $\overrightarrow{b}$. Ta kí hiệu góc giữa hai vectơ $\overrightarrow{a}$ và $\overrightarrow{b}$ là $(\overrightarrow{a},\overrightarrow{b} )$.
-          }{\begin{tikzpicture}[scale=0.5,font=\footnotesize,line join=round,line cap=round,>=stealth]
-                  \tkzDefPoints{0/0/O,3/3/A,-2.5/1/B, 3/0/C, 7/0/D}
-                  \tkzDefPointBy[translation=from O to A](C) \tkzGetPoint{C'}
-                  \tkzDefPointBy[translation=from O to B](D) \tkzGetPoint{D'}
-                  \tkzDrawSegments[->](O,A O,B C,C' D,D')
-                  \tkzLabelPoints[above](A,B)
-                  \tkzLabelPoints[below](O)
-                  \tkzLabelSegment(C,C'){$ \overrightarrow{a} $}
-                  \tkzLabelSegment(D,D'){$ \overrightarrow{b} $}
-                  \tkzMarkAngles(A,O,B)
+          }{\begin{tikzpicture}[scale=0.5, font=\footnotesize, line join=round, line cap=round, >=stealth]
+                  \path
+                  (0,0) coordinate (O)
+                  (3,3) coordinate (A)
+                  (-2.5,1) coordinate (B)
+                  (3,0) coordinate (C)
+                  (7,0) coordinate (D)
+                  ($(C)+(A)-(O)$) coordinate (C')
+                  ($(D)+(B)-(O)$) coordinate (D');
+                  \draw[->] (O)--(A);
+                  \draw[->] (O)--(B);
+                  \draw[->] (C)--(C') node[midway, below right] {$\overrightarrow{a}$};
+                  \draw[->] (D)--(D') node[midway, above right] {$\overrightarrow{b}$};
+                  \pic[draw, angle radius=4mm] {angle=A--O--B};
+                  \foreach \x/\g in {A/90,B/90,O/-90}
+                  \path (\x) +(\g:3mm) node {$\x$};
               \end{tikzpicture}}
     \item \indam{Lưu ý:}
           \begin{listEX}[2]
@@ -319,20 +325,20 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
                       \item [$\bullet$] Giải hệ điều kiện $\heva{& \overrightarrow{AH} \cdot \overrightarrow{BC}=0\\& \overrightarrow{BH} \cdot \overrightarrow{AC}=0}$, tìm $a$, $b$.
                   \end{itemize}
               }{
-                  \begin{tikzpicture}[scale=1, line join=round, line cap=round]
-                      \tkzDefPoints{0/0/B,3/0/C,1/2/A}
-                      \tkzDefPointBy[projection=onto C--B](A)\tkzGetPoint{K}
-                      \tkzDefPointBy[projection=onto A--B](C)\tkzGetPoint{E}
-                      \tkzDefPointBy[projection=onto C--A](B)\tkzGetPoint{F}
-                      \tkzInterLL(A,K)(C,E)\tkzGetPoint{H}
-                      \pgfresetboundingbox
-                      \tkzDrawPolygon(A,B,C)
-                      \tkzDrawSegments(A,K C,E B,F)
-                      \tkzLabelPoints[below](B,C,K)
-                      \tkzLabelPoints[below right](H)
-                      \tkzLabelPoints[above](A)
-                      \tkzLabelPoints[right](F)
-                      \tkzLabelPoints[left](E)
+                  \begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+                      \path
+                      (0,0) coordinate (B)
+                      (3,0) coordinate (C)
+                      (1,2) coordinate (A)
+                      ($(C)!(A)!(B)$) coordinate (K)
+                      ($(A)!(C)!(B)$) coordinate (E)
+                      ($(C)!(B)!(A)$) coordinate (F);
+                      \path[name path=ak] (A)--(K);
+                      \path[name path=ce] (C)--(E);
+                      \path[name intersections={of=ak and ce, by=H}];
+                      \draw (A)--(B)--(C)--cycle (A)--(K) (C)--(E) (B)--(F);
+                      \foreach \x/\g in {B/-90,C/-90,K/-90,H/-45,A/90,F/0,E/180}
+                      \path (\x) +(\g:3mm) node {$\x$};
                   \end{tikzpicture}}
 
         \item [\ding{173}] Xác định tọa độ hình chiếu vuông góc của $A$ lên $BC$
@@ -342,18 +348,17 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
                       \item [$\bullet$] Giải hệ điều kiện $\heva{& \overrightarrow{AK} \cdot \overrightarrow{BC}=0\\& \overrightarrow{BK} \text{ cùng phương } \overrightarrow{BC}}$, tìm $a$, $b$.
                   \end{itemize}
               }{
-                  \begin{tikzpicture}[scale=1, line join=round, line cap=round]
-                      \tkzDefPoints{0/0/B,3/0/C,1/2/A}
-                      \tkzDefPointBy[projection=onto C--B](A)\tkzGetPoint{K}
-                      \tkzDefPointBy[projection=onto A--B](C)\tkzGetPoint{E}
-                      \tkzDefPointBy[projection=onto C--A](B)\tkzGetPoint{F}
-                      \pgfresetboundingbox
-                      \tkzDrawPolygon(A,B,C)
-                      \tkzDrawSegments(A,K C,E B,F)
-                      \tkzLabelPoints[below](B,C,K)
-                      \tkzLabelPoints[above](A)
-                      \tkzLabelPoints[right](F)
-                      \tkzLabelPoints[left](E)
+                  \begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+                      \path
+                      (0,0) coordinate (B)
+                      (3,0) coordinate (C)
+                      (1,2) coordinate (A)
+                      ($(C)!(A)!(B)$) coordinate (K)
+                      ($(A)!(C)!(B)$) coordinate (E)
+                      ($(C)!(B)!(A)$) coordinate (F);
+                      \draw (A)--(B)--(C)--cycle (A)--(K) (C)--(E) (B)--(F);
+                      \foreach \x/\g in {B/-90,C/-90,K/-90,A/90,F/0,E/180}
+                      \path (\x) +(\g:3mm) node {$\x$};
                   \end{tikzpicture}}
 
         \item [\ding{174}] Xác định tọa độ tâm đường tròn ngoại tiếp tam giác $ABC$.
@@ -364,16 +369,20 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
                       \item [$\bullet$] Giải hệ điều kiện $\heva{& IA =IB\\& IA=IC}$, tìm $a$, $b$.
                   \end{itemize}
               }{
-                  \begin{tikzpicture}[scale=0.9, line join=round, line cap=round]
-                      \tkzDefPoints{0/0/B,3/0/C,1/2/A}
-                      \tkzCircumCenter(A,B,C)\tkzGetPoint{I}
-                      \tkzDrawCircle(I,A)
-                      \tkzDrawSegments(I,A I,B I,C)
-                      \tkzDrawPolygon(A,B,C)
-                      \tkzLabelPoints[below,font=\footnotesize](I)
-                      \tkzLabelPoints[above,font=\footnotesize](A)
-                      \tkzLabelPoints[below left,font=\footnotesize](B)
-                      \tkzLabelPoints[below right,font=\footnotesize](C)
+                  \begin{tikzpicture}[scale=0.9, font=\footnotesize, line join=round, line cap=round]
+                      \path
+                      (0,0) coordinate (B)
+                      (3,0) coordinate (C)
+                      (1,2) coordinate (A)
+                      ($(B)!0.5!(C)$) coordinate (M1)
+                      ($(A)!0.5!(B)$) coordinate (M2);
+                      \path[overlay, name path=d1] ($(M1)!-2!90:(C)$)--($(M1)!2!90:(C)$);
+                      \path[overlay, name path=d2] ($(M2)!-2!90:(B)$)--($(M2)!2!90:(B)$);
+                      \path[name intersections={of=d1 and d2, by=I}];
+                      \draw let \p1=($(A)-(I)$), \n1={veclen(\x1,\y1)} in (I) circle (\n1);
+                      \draw (A)--(B)--(C)--cycle (I)--(A) (I)--(B) (I)--(C);
+                      \foreach \x/\g in {I/-90,A/90,B/-135,C/-45}
+                      \path (\x) +(\g:3mm) node {$\x$};
                   \end{tikzpicture}}
 
         \item [\ding{175}] Xác định tọa độ tâm đường tròn nội tiếp tam giác $ABC$.
@@ -386,19 +395,24 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
                             $$\dfrac{JA}{JD}=\dfrac{BA}{BD}= k_2\Rightarrow \overrightarrow{JA}=-k_2\overrightarrow{JD}$$ Từ đây, tìm tọa độ điểm $J$.
                   \end{itemize}
               }{
-                  \begin{tikzpicture}[scale=1, line join=round, line cap=round]
-                      \tkzDefPoints{0/0/B,3/0/C,1/2/A}
-                      \tkzInCenter(A,B,C)\tkzGetPoint{J}
-                      \tkzDefCircle[in](A,B,C) \tkzGetPoints{J}{i}
-                      \tkzDrawCircle(J,i)
-                      \tkzInterLL(A,J)(C,B)\tkzGetPoint{D}
-                      \tkzDrawSegments(A,D B,J)
-                      \tkzDrawPolygon(A,B,C)
-                      \tkzDrawPoints[size=3,fill=black](A,B,C,D,J)
-                      \tkzLabelPoints[below,font=\footnotesize](D)
-                      \tkzLabelPoints[above,font=\footnotesize](A)
-                      \tkzLabelPoints[below left,font=\footnotesize](B)
-                      \tkzLabelPoints[below right,font=\footnotesize](C,J)
+                  \begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+                      \path
+                      (0,0) coordinate (B)
+                      (3,0) coordinate (C)
+                      (1,2) coordinate (A);
+                      \path let
+                      \p1=($(B)-(C)$), \p2=($(C)-(A)$), \p3=($(A)-(B)$),
+                      \n1={veclen(\x1,\y1)}, \n2={veclen(\x2,\y2)}, \n3={veclen(\x3,\y3)},
+                      \n4={\n1+\n2+\n3}
+                      in (${\n1/\n4}*(A)+{\n2/\n4}*(B)+{\n3/\n4}*(C)$) coordinate (J);
+                      \coordinate (i) at ($(B)!(J)!(C)$);
+                      \path[overlay, name path=aj] (A)--($(A)!3!(J)$);
+                      \path[name path=bc] (B)--(C);
+                      \path[name intersections={of=aj and bc, by=D}];
+                      \draw let \p1=($(i)-(J)$), \n1={veclen(\x1,\y1)} in (J) circle (\n1);
+                      \draw (A)--(B)--(C)--cycle (A)--(D) (B)--(J);
+                      \foreach \x/\g in {D/-90,A/90,B/-135,C/-45,J/-45}
+                      \fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
                   \end{tikzpicture}}
 
               \begin{note}
@@ -419,26 +433,26 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
     \loigiai{
         \begin{enumerate}[a)]
             \item Gọi $G(x_G; y_G)$ là trọng tâm tam giác $ABC$. Ta có công thức:
-                  \[ \begin{cases} x_G = \dfrac{x_A + x_B + x_C}{3} = \dfrac{1 + (-1) + 5}{3} = \dfrac{5}{3} \vspace{5pt} \\ y_G = \dfrac{y_A + y_B + y_C}{3} = \dfrac{2 + 1 + (-1)}{3} = \dfrac{2}{3} \end{cases} \Rightarrow G\left(\dfrac{5}{3}; \dfrac{2}{3}\right). \]
+                  \[ \heva{&x_G = \dfrac{x_A + x_B + x_C}{3} = \dfrac{1 + (-1) + 5}{3} = \dfrac{5}{3} \\ &y_G = \dfrac{y_A + y_B + y_C}{3} = \dfrac{2 + 1 + (-1)}{3} = \dfrac{2}{3}} \Rightarrow G\left(\dfrac{5}{3}; \dfrac{2}{3}\right). \]
 
             \item Gọi $K(x; y)$ là hình chiếu vuông góc của $A$ lên $BC$. Khi đó $\overrightarrow{AK} \perp \overrightarrow{BC}$ và ba điểm $B, K, C$ thẳng hàng.\\
                   Ta có: $\overrightarrow{AK} = (x - 1; y - 2)$, $\overrightarrow{BC} = (6; -2)$ và $\overrightarrow{BK} = (x + 1; y - 1)$.\\
                   Vì $B, K, C$ thẳng hàng nên tồn tại số $k$ sao cho $\overrightarrow{BK} = k\overrightarrow{BC}$:
-                  \[ \begin{cases} x + 1 = 6k \\ y - 1 = -2k \end{cases} \Rightarrow \begin{cases} x = 6k - 1 \\ y = -2k + 1 \end{cases} \]
+                  \[ \heva{&x + 1 = 6k \\ &y - 1 = -2k} \Rightarrow \heva{&x = 6k - 1 \\ &y = -2k + 1.} \]
                   Lại có $\overrightarrow{AK} \perp \overrightarrow{BC} \Leftrightarrow \overrightarrow{AK} \cdot \overrightarrow{BC} = 0 \Leftrightarrow 6(x - 1) - 2(y - 2) = 0 \Leftrightarrow 3x - y - 1 = 0$.\\
                   Thay $x, y$ theo $k$ vào phương trình trên ta được:
                   \[ 3(6k - 1) - (-2k + 1) - 1 = 0 \Leftrightarrow 18k - 3 + 2k - 1 - 1 = 0 \Leftrightarrow 20k = 5 \Leftrightarrow k = \dfrac{1}{4}. \]
                   Suy ra $x = 6\left(\dfrac{1}{4}\right) - 1 = \dfrac{1}{2}$ và $y = -2\left(\dfrac{1}{4}\right) + 1 = \dfrac{1}{2}$. Vậy tọa độ hình chiếu là $K\left(\dfrac{1}{2}; \dfrac{1}{2}\right)$.
 
-            \item Gọi $H(x_H; y_H)$ là trực tâm tam giác $ABC$. Ta có hệ điều kiện $\begin{cases} \overrightarrow{AH} \perp \overrightarrow{BC} \\ \overrightarrow{BH} \perp \overrightarrow{AC} \end{cases}$.\\
+            \item Gọi $H(x_H; y_H)$ là trực tâm tam giác $ABC$. Ta có hệ điều kiện $\heva{&\overrightarrow{AH} \perp \overrightarrow{BC} \\ &\overrightarrow{BH} \perp \overrightarrow{AC}}$.\\
                   Với $\overrightarrow{AH} = (x_H - 1; y_H - 2)$, $\overrightarrow{BC} = (6; -2)$, $\overrightarrow{BH} = (x_H + 1; y_H - 1)$ và $\overrightarrow{AC} = (4; -3)$.
-                  \[ \begin{cases} \overrightarrow{AH} \cdot \overrightarrow{BC} = 0 \\ \overrightarrow{BH} \cdot \overrightarrow{AC} = 0 \end{cases} \Leftrightarrow \begin{cases} 6(x_H - 1) - 2(y_H - 2) = 0 \\ 4(x_H + 1) - 3(y_H - 1) = 0 \end{cases} \Leftrightarrow \begin{cases} 3x_H - y_H = 1 \\ 4x_H - 3y_H = -7 \end{cases} \]
+                  \[ \heva{&\overrightarrow{AH} \cdot \overrightarrow{BC} = 0 \\ &\overrightarrow{BH} \cdot \overrightarrow{AC} = 0} \Leftrightarrow \heva{&6(x_H - 1) - 2(y_H - 2) = 0 \\ &4(x_H + 1) - 3(y_H - 1) = 0} \Leftrightarrow \heva{&3x_H - y_H = 1 \\ &4x_H - 3y_H = -7.} \]
                   Giải hệ phương trình trên, ta được $x_H = 2$ và $y_H = 5$. Vậy trực tâm $H(2; 5)$.
 
             \item Gọi $I(x_I; y_I)$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Ta có $IA = IB = IC \Leftrightarrow IA^2 = IB^2 = IC^2$.
-                  \[ \begin{cases} (x_I - 1)^2 + (y_I - 2)^2 = (x_I + 1)^2 + (y_I - 1)^2 \\ (x_I + 1)^2 + (y_I - 1)^2 = (x_I - 5)^2 + (y_I + 1)^2 \end{cases} \]
-                  Khởi triển và rút gọn hệ, ta có:
-                  \[ \begin{cases} -2x_I + 1 - 4y_I + 4 = 2x_I + 1 - 2y_I + 1 \\ 2x_I + 1 - 2y_I + 1 = -10x_I + 25 + 2y_I + 1 \end{cases} \Leftrightarrow \begin{cases} 4x_I + 2y_I = 3 \\ 3x_I - y_I = 6 \end{cases} \]
+                  \[ \heva{&(x_I - 1)^2 + (y_I - 2)^2 = (x_I + 1)^2 + (y_I - 1)^2 \\ &(x_I + 1)^2 + (y_I - 1)^2 = (x_I - 5)^2 + (y_I + 1)^2.} \]
+                  Khai triển và rút gọn hệ, ta có:
+                  \[ \heva{&-2x_I + 1 - 4y_I + 4 = 2x_I + 1 - 2y_I + 1 \\ &2x_I + 1 - 2y_I + 1 = -10x_I + 25 + 2y_I + 1} \Leftrightarrow \heva{&4x_I + 2y_I = 3 \\ &3x_I - y_I = 6.} \]
                   Giải hệ phương trình, ta được $x_I = \dfrac{3}{2}$ và $y_I = -\dfrac{3}{2}$. Vậy $I\left(\dfrac{3}{2}; -\dfrac{3}{2}\right)$.
 
             \item Để chứng minh ba điểm $I, H, G$ thẳng hàng (đường thẳng Euler), ta xét hai vectơ $\overrightarrow{IG}$ và $\overrightarrow{IH}$:\\
@@ -472,7 +486,7 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
             \end{tikzpicture}}
         \textbf{Cách khác:}
         Gọi $I(x_I; y_I)$ là tâm đường tròn nội tiếp tam giác $ABC$. Đặt $a = BC$, $b = AC$, $c = AB$. Tọa độ điểm $I$ được xác định bởi công thức:
-        \[ \begin{cases} x_I = \dfrac{a \cdot x_A + b \cdot x_B + c \cdot x_C}{a + b + c} \vspace{5pt} \\ y_I = \dfrac{a \cdot y_A + b \cdot y_B + c \cdot y_C}{a + b + c} \end{cases} \]
+        \[ \heva{&x_I = \dfrac{a \cdot x_A + b \cdot x_B + c \cdot x_C}{a + b + c} \\ &y_I = \dfrac{a \cdot y_A + b \cdot y_B + c \cdot y_C}{a + b + c}.} \]
         Ta đi tính độ dài các cạnh của tam giác $ABC$:
         \begin{itemize}
             \item $a = BC = \sqrt{\left(2 - \dfrac{1}{4}\right)^2 + (0 - 0)^2} = \sqrt{\left(\dfrac{7}{4}\right)^2} = \dfrac{7}{4}$.
@@ -481,7 +495,7 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
         \end{itemize}
         Chu vi của tam giác là: $a + b + c = \dfrac{7}{4} + 5 + \dfrac{15}{4} = \dfrac{22}{4} + 5 = \dfrac{11}{2} + \dfrac{10}{2} = \dfrac{21}{2}$.\\
         Áp dụng công thức, ta có tọa độ tâm $I$:
-        \[ \begin{cases} x_I = \dfrac{\dfrac{7}{4} \cdot (-2) + 5 \cdot \dfrac{1}{4} + \dfrac{15}{4} \cdot 2}{\dfrac{21}{2}} = \dfrac{-\dfrac{14}{4} + \dfrac{5}{4} + \dfrac{30}{4}}{\dfrac{21}{2}} = \dfrac{\dfrac{21}{4}}{\dfrac{21}{2}} = \dfrac{1}{2} \vspace{5pt} \\ y_I = \dfrac{\dfrac{7}{4} \cdot 3 + 5 \cdot 0 + \dfrac{15}{4} \cdot 0}{\dfrac{21}{2}} = \dfrac{\dfrac{21}{4}}{\dfrac{21}{2}} = \dfrac{1}{2} \end{cases} \]
+        \[ \heva{&x_I = \dfrac{\dfrac{7}{4} \cdot (-2) + 5 \cdot \dfrac{1}{4} + \dfrac{15}{4} \cdot 2}{\dfrac{21}{2}} = \dfrac{-\dfrac{14}{4} + \dfrac{5}{4} + \dfrac{30}{4}}{\dfrac{21}{2}} = \dfrac{\dfrac{21}{4}}{\dfrac{21}{2}} = \dfrac{1}{2} \\[10pt] &y_I = \dfrac{\dfrac{7}{4} \cdot 3 + 5 \cdot 0 + \dfrac{15}{4} \cdot 0}{\dfrac{21}{2}} = \dfrac{\dfrac{21}{4}}{\dfrac{21}{2}} = \dfrac{1}{2}.} \]
         Vậy tọa độ tâm đường tròn nội tiếp tam giác $ABC$ là $I\left(\dfrac{1}{2}; \dfrac{1}{2}\right)$.
     }
 \end{vd}\dongcham{14}
@@ -492,28 +506,21 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
     Cho hình vuông $ABCD$ cạnh bằng $2a\sqrt{2}$. Tính tích vô hướng $\overrightarrow{AB}.\overrightarrow{AC}.$
     \loigiai{
         \begin{center}
-            \begin{tikzpicture}
-                \tkzDefPoints{0/0/A,3/0/B}
-                \tkzDefSquare(A,B)
-                \tkzGetPoints{C}{D}
-                \tkzDrawPoints(A,B,C,D)
-                \tkzLabelPoints[left](A)
-                \tkzLabelPoints[right](B)
-                \tkzLabelPoints[above](C,D)
-                <<<<<<< HEAD
-                \draw (A)--(B)--(C)--(D)--cycle;
-                =======
-                \tkzDrawPolygon(A,B,C,D)
-                >>>>>>> 62ddcadd4f283de1da1ca0482c14634818b57647
-                \tkzDrawSegments[](A,C)
-                %\tkzLabelSegment[pos=.8,left](A,D){ $2a\sqrt{2}$}
-                \tkzMarkAngles[](B,A,C)
-                \tkzLabelAngle[pos=0.5](B,A,C){\footnotesize $45^\circ$}%
+            \begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round]
+                \path
+                (0,0) coordinate (A)
+                (3,0) coordinate (B)
+                (3,3) coordinate (C)
+                (0,3) coordinate (D);
+                \draw (A)--(B)--(C)--(D)--cycle (A)--(C);
+                \pic[draw, "$45^\circ$", angle radius=6mm, angle eccentricity=1.6] {angle=B--A--C};
+                \foreach \x/\g in {A/180,B/0,C/90,D/90}
+                \fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
             \end{tikzpicture}
         \end{center}
         Tam giác $ABC$ vuông tại $A$ nên $AC^2=AB^2+BC^2=\left(2a\sqrt{2}\right)^2+\left(2a\sqrt{2}\right)^2=16a^2$\\
-        $\Rightarrow AC=4a.$
-        Ta có: $\overrightarrow{AB}.\overrightarrow{AC}=\left|\overrightarrow{AB}\right|.\left|\overrightarrow{AC}\right|.\cos\left(\overrightarrow{AB},\overrightarrow{AC}\right)=2a\sqrt{2}.4a.\cos 45^\circ=8a^2.$
+        $\Rightarrow AC=4a$.\\
+        Ta có: $\overrightarrow{AB}\cdot\overrightarrow{AC}=\left|\overrightarrow{AB}\right|\cdot\left|\overrightarrow{AC}\right|\cdot\cos\left(\overrightarrow{AB},\overrightarrow{AC}\right)=2a\sqrt{2}\cdot 4a\cdot\cos 45^\circ=8a^2.$
     }
 \end{bt}\cham{8}
 
@@ -521,11 +528,11 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
     Cho tam giác $ABC$ vuông tại $A$ có $\widehat{B}=60^\circ, AB=a$. Tính tích vô hướng $\overrightarrow{AC}.\overrightarrow{CB}.$
     \loigiai{
         \begin{center}
-            \begin{tikzpicture}[line cap=round,line join=round,>=stealth]
+            \begin{tikzpicture}[line cap=round, line join=round, >=stealth]
                 \path (0,0) coordinate (C) (60:4) coordinate (A) (0:4) coordinate (B);
                 \draw (A)--(B)--(C)--cycle;
-                \foreach \d/\g in {A/45,B/-45,C/-135} \fill (\d) circle (1.5pt)node[shift=(\g:10pt)]{$\d$};
-                \tkzLabelAngle[pos=0.7](C,B,A){\footnotesize $60^\circ$}%
+                \pic["\footnotesize $60^\circ$", angle radius=7mm, angle eccentricity=1] {angle=A--B--C};
+                \foreach \d/\g in {A/45,B/-45,C/-135} \fill (\d) circle (1.5pt) node[shift=(\g:10pt)] {$\d$};
             \end{tikzpicture}
         \end{center}
         Ta có:\\
@@ -579,41 +586,48 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
 \end{bt}\cham{8}
 
 \begin{bt}
-    Cho $A(3,4)$, Tìm hai điểm $B,C$  trên trục $Ox$ sao cho tam giác $ABC$ đều.
+    Cho $A(3;4)$. Tìm hai điểm $B$, $C$ trên trục $Ox$ sao cho tam giác $ABC$ đều.
     \loigiai{
-        Ta có $B,C \in Ox\Rightarrow B(x_{b};0), C(x_{c};0)$. $\overrightarrow{AB}=(x_{b}-3; -4), \overrightarrow{AC}=(x_{c}-3;-4), \overrightarrow{CB}=(x_{b}-x_{c};0).\\$
-        Tam giác $ABC$ đều $ \Rightarrow \heva{AB=AC\\AC=BC}
+        Ta có $B,C \in Ox\Rightarrow B(x_{b};0)$, $C(x_{c};0)$ và $\overrightarrow{AB}=(x_{b}-3; -4)$, $\overrightarrow{AC}=(x_{c}-3;-4)$, $\overrightarrow{CB}=(x_{b}-x_{c};0)$.\\
+        Tam giác $ABC$ đều khi và chỉ khi
+        \begin{align*}
+            \heva{ & AB=AC                                                                                                                                                          \\&AC=BC}
+                   & \Leftrightarrow
+            \heva{ & (x_{b}-3)^{2}=(x_{c}-3)^{2}                                                                                                                                    \\&(x_{b}-x_{c})^{2}=(x_{b}-3)^{2}+16}\\
+                   & \Leftrightarrow
+            \heva{ & x_{b}+x_{c}-6=0                                                                                                                                                \\&(x_{b}-x_{c})^{2}=(x_{b}-3)^{2}+16}
             \Leftrightarrow
-            \heva{(x_{b}-3)^{2}&=(x_{c}-3)^{2}\\(x_{b}-x_{c})^{2}&=(x_{b}-3)^{2}+16}\\
-            \Leftrightarrow
-            \heva{x_{b}+x_{c}-6&=0\\(x_{b}-x_{c})^{2}&=(x_{b}-3)^{2}+16}
-            \Leftrightarrow
-            \heva{x_{c}&=6-x_{b}\\3(x_{b}-3)^{2}&=16}\\
-            \Leftrightarrow
-            \hoac{x_{b}&=3+\dfrac{4}{\sqrt{3}}\Rightarrow x_{c}=3-\dfrac{4}{\sqrt{3}}\Rightarrow B(3+\dfrac{4}{\sqrt{3}};0), C(3-\dfrac{4}{\sqrt{3}})\\
-                x_{b}&=3-\dfrac{4}{\sqrt{3}}\Rightarrow x_{c}=3+\dfrac{4}{\sqrt{3}}\Rightarrow B(3-\dfrac{4}{\sqrt{3}};0), C(3+\dfrac{4}{\sqrt{3}};0)} $
+            \heva{ & x_{c}=6-x_{b}                                                                                                                                                  \\&3(x_{b}-3)^{2}=16}\\
+                   & \Leftrightarrow
+            \hoac{ & x_{b}=3+\dfrac{4}{\sqrt{3}}\Rightarrow x_{c}=3-\dfrac{4}{\sqrt{3}}\Rightarrow B\left(3+\dfrac{4}{\sqrt{3}};0\right),\, C\left(3-\dfrac{4}{\sqrt{3}};0\right)   \\
+                   & x_{b}=3-\dfrac{4}{\sqrt{3}}\Rightarrow x_{c}=3+\dfrac{4}{\sqrt{3}}\Rightarrow B\left(3-\dfrac{4}{\sqrt{3}};0\right),\, C\left(3+\dfrac{4}{\sqrt{3}};0\right).}
+        \end{align*}
     }
 \end{bt}\cham{8}
 
 \begin{bt}
-    Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(3;4), B(1,2), C(-1,5)$.
+    Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(3;4)$, $B(1;2)$, $C(-1;5)$.
     \begin{tasks}(1)
         \task Chứng minh ba điểm trên tạo thành một tam giác.
         \task Tìm toạ độ trực tâm và chân đường cao hạ từ các đỉnh.
-        \task Tìm toạ độ chân đường phân giác trong hạ từ $A$ .
+        \task Tìm toạ độ chân đường phân giác trong hạ từ $A$.
         \task Tìm toạ độ của tâm đường tròn ngoại tiếp tam giác.
     \end{tasks}
     \loigiai{
         \begin{enumerate}[a)]
-            \item Ta có $\overrightarrow{AB}=(-2;-2), \overrightarrow{AC}=(-4;1), \overrightarrow{BC}=(-2;3)\Rightarrow\dfrac{-2}{-2}\neq \dfrac{-4}{1}\Rightarrow $ ba điểm $A,B,C$ tạo thành một tam giác.
-            \item Gọi $H(x;y)$ là toạ độ trực tâm của tam giác. Ta có $\overrightarrow{AH}=(x-3;y-4), \overrightarrow{BH}=(x-1;y-2), $. $H$ là trực tâm $\Rightarrow AH\perp BC, BH\perp AC\Rightarrow\heva{\overrightarrow{AH}.\overrightarrow{BC}=0\\\overrightarrow{BH}.\overrightarrow{AC}=0}\Leftrightarrow\heva{-2(x-3)+3(y-4)=0\\-4(x-1)+(y-2)=0}$\\
-                  $\Leftrightarrow \heva{x=\dfrac{6}{5}\\y=\dfrac{14}{5}}\Leftrightarrow H(\dfrac{6}{5};\dfrac{14}{5})$
-            \item Gọi $E(x;y) $ là chân đường phân giác trong của góc $A$. Ta có $\dfrac{BE}{EC}=\dfrac{AB}{AC}=\sqrt{\dfrac{8}{17}}.\\\overrightarrow{BE}=(x-1; y-2), \overrightarrow{EC}=(-1-x;5-y).$\\
-                  $\Rightarrow \overrightarrow{BE}=\sqrt{\dfrac{8}{17}}\overrightarrow{EC}\Rightarrow\heva{x-1=\sqrt{\dfrac{8}{17}}(-1-x)\\y-2=\sqrt{\dfrac{8}{17}}(5-y)}\Rightarrow x=\dfrac{1-\sqrt{\dfrac{8}{17}}}{1+\sqrt{\dfrac{8}{17}}}; \quad y=\dfrac{5\sqrt{\dfrac{8}{17}}+2}{1+\sqrt{\dfrac{8}{17}}}\\
-                      \Rightarrow E\big(\dfrac{1-\sqrt{\dfrac{8}{17}}}{1+\sqrt{\dfrac{8}{17}}};\dfrac{5\sqrt{\dfrac{8}{17}}+2}{1+\sqrt{\dfrac{8}{17}}}\big)$
-            \item Gọi tâm đườn tròn ngoại tiếp tam giác $ABC$ là $O(x;y)$.\\ Ta có trung điểm các cạnh $AB,AC,BC$ lần lượt là $D,I,F\Rightarrow D(2;3), I(1;\dfrac{9}{2}), F(0; \dfrac{7}{2})$\\
-                  $\overrightarrow{DO}=(x-2;y-3), \overrightarrow{IO}=(x-1;y-\dfrac{9}{2}), \overrightarrow{FO}=(x;y-\dfrac{7}{2})$\\
-                  $DO,IO$ lần lượt vuông góc với $AB,AC\Rightarrow\heva{-2(x-2)-2(y-3)=0\\-4(x-1)+(y-\dfrac{9}{2})=0}\\\Rightarrow \heva{x=\dfrac{9}{10}\\y=\dfrac{41}{10}}\Rightarrow O(\dfrac{9}{10}; \dfrac{41}{10})$
+            \item Ta có $\overrightarrow{AB}=(-2;-2)$, $\overrightarrow{AC}=(-4;1)$, $\overrightarrow{BC}=(-2;3)\Rightarrow\dfrac{-2}{-2}\neq \dfrac{-4}{1}\Rightarrow$ ba điểm $A,B,C$ tạo thành một tam giác.
+            \item Gọi $H(x;y)$ là toạ độ trực tâm của tam giác. Ta có $\overrightarrow{AH}=(x-3;y-4)$, $\overrightarrow{BH}=(x-1;y-2)$.\\
+                  $H$ là trực tâm $\Rightarrow AH\perp BC, BH\perp AC\Rightarrow\heva{&\overrightarrow{AH}\cdot\overrightarrow{BC}=0\\&\overrightarrow{BH}\cdot\overrightarrow{AC}=0}\Leftrightarrow\heva{&-2(x-3)+3(y-4)=0\\&-4(x-1)+(y-2)=0}$\\
+                  $\Leftrightarrow \heva{&x=\dfrac{6}{5}\\&y=\dfrac{14}{5}}\Leftrightarrow H\left(\dfrac{6}{5};\dfrac{14}{5}\right)$.
+            \item Gọi $E(x;y)$ là chân đường phân giác trong của góc $A$. Ta có $\dfrac{BE}{EC}=\dfrac{AB}{AC}=\sqrt{\dfrac{8}{17}}$.\\
+                  $\overrightarrow{BE}=(x-1; y-2)$, $\overrightarrow{EC}=(-1-x;5-y)$.\\
+                  $\Rightarrow \overrightarrow{BE}=\sqrt{\dfrac{8}{17}}\overrightarrow{EC}\Rightarrow\heva{&x-1=\sqrt{\dfrac{8}{17}}(-1-x)\\&y-2=\sqrt{\dfrac{8}{17}}(5-y)}\Rightarrow x=\dfrac{1-\sqrt{\dfrac{8}{17}}}{1+\sqrt{\dfrac{8}{17}}}; \quad y=\dfrac{5\sqrt{\dfrac{8}{17}}+2}{1+\sqrt{\dfrac{8}{17}}}$\\
+                  $\Rightarrow E\left(\dfrac{1-\sqrt{\dfrac{8}{17}}}{1+\sqrt{\dfrac{8}{17}}};\dfrac{5\sqrt{\dfrac{8}{17}}+2}{1+\sqrt{\dfrac{8}{17}}}\right)$.
+            \item Gọi tâm đường tròn ngoại tiếp tam giác $ABC$ là $O(x;y)$.\\
+                  Ta có trung điểm các cạnh $AB,AC,BC$ lần lượt là $D,I,F\Rightarrow D(2;3)$, $I\left(1;\dfrac{9}{2}\right)$, $F\left(0; \dfrac{7}{2}\right)$.\\
+                  $\overrightarrow{DO}=(x-2;y-3)$, $\overrightarrow{IO}=\left(x-1;y-\dfrac{9}{2}\right)$, $\overrightarrow{FO}=\left(x;y-\dfrac{7}{2}\right)$.\\
+                  $DO,IO$ lần lượt vuông góc với $AB,AC\Rightarrow\heva{&-2(x-2)-2(y-3)=0\\&-4(x-1)+\left(y-\dfrac{9}{2}\right)=0}$\\
+                  $\Rightarrow \heva{&x=\dfrac{9}{10}\\&y=\dfrac{41}{10}}\Rightarrow O\left(\dfrac{9}{10}; \dfrac{41}{10}\right)$.
         \end{enumerate}}
 \end{bt}\cham{27}
 
@@ -628,8 +642,8 @@ Cho hai vectơ $\overrightarrow{a}=(a_1;a_2 )$ và $\overrightarrow{b}=(b_1;b_2 
         $$\vec{MA} \cdot \vec{MB} = (\vec{MO} + \vec{OA}) \cdot (\vec{MO} + \vec{OB})$$
         Vì $O$ là trung điểm của đường kính $AB$ nên $\vec{OB} = -\vec{OA}$. Biểu thức trở thành:
         $$\vec{MA} \cdot \vec{MB} = (\vec{MO} + \vec{OA}) \cdot (\vec{MO} - \vec{OA}) = \vec{MO}^2 - \vec{OA}^2 = MO^2 - OA^2$$
-        Do $M$ và $A$ đều nằm trên đường tròn tâm $O$ nên khoảng cách từ tâm đến chúng đều bằng bán kính $R$, tức là $MO = OA = R$.
-        Suy ra $\vec{MA} \cdot \vec{MB} = R^2 - R^2 = 0$.
+        Do $M$ và $A$ đều nằm trên đường tròn tâm $O$ nên khoảng cách từ tâm đến chúng đều bằng bán kính $R$, tức là $MO = OA = R$.\\
+        Suy ra $\vec{MA} \cdot \vec{MB} = R^2 - R^2 = 0$.\\
         Vậy $MA \perp MB$, hay góc $\widehat{AMB}$ là góc vuông (điều phải chứng minh).
     }
 \end{bt}

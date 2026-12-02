@@ -1,5 +1,6 @@
 \subsection{BÀI TẬP TRẮC NGHIỆM}
-\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}\\
+\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
 \setcounter{ex}{0}
 \Opensolutionfile{ans}[ans/0H4-B3-1]
 \begin{ex}
@@ -63,14 +64,16 @@
 		{\True $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$}
 		{$\overrightarrow{AC}=2\overrightarrow{AB}+\overrightarrow{AD}$}
 	}{
-		\begin{tikzpicture}[scale=0.7, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,4/0/B,5/2/C}
-			\tkzDefPointBy[translation=from B to C](A)\tkzGetPoint{D}
-			\tkzDrawSegments(A,B B,C C,D D,A)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,D)
-			\tkzLabelPoints[below,font=\footnotesize](A, B)
-			\tkzLabelPoints[above,font=\footnotesize](C,D)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(4,0) coordinate (B)
+			(5,2) coordinate (C)
+			($(A)+(C)-(B)$) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\foreach \x/\g in {A/-90,B/-90,C/90,D/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 		Áp dụng quy tắc hình bình hành ta có $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$.
 	}
@@ -84,14 +87,16 @@
 		{$\overrightarrow{GA}=2\overrightarrow{GI}$}
 		{$\overrightarrow{IG}=-\dfrac{1}{3}\overrightarrow{IA}$}
 	}{
-		\begin{tikzpicture}[scale=0.7, line join=round, line cap=round]
-			\tkzDefPoints{0/0/B,4/0/C,1/2/A}
-			\coordinate (I) at ($(C)!0.5!(B)$);
-			\tkzDrawSegments(A,B B,C C,A A,I)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,I)
-			\tkzLabelPoints[below,font=\footnotesize](C, B,I)
-			\tkzLabelPoints[above,font=\footnotesize](A)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (B)
+			(4,0) coordinate (C)
+			(1,2) coordinate (A)
+			($(C)!0.5!(B)$) coordinate (I);
+			\draw (A)--(B)--(C)--cycle (A)--(I);
+			\foreach \x/\g in {B/-90,C/-90,I/-90,A/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 		Áp dụng quy tắc trung điểm: vì $I$ là trung điểm của $BC$ nên $\overrightarrow{GB}+\overrightarrow{GC}=2\overrightarrow{GI}$.}
 \end{ex}
@@ -112,18 +117,19 @@
 				\item $\overrightarrow{AM}=\dfrac{3}{2}\overrightarrow{AG}$.
 			\end{itemize}
 		}{
-			\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-				\tkzDefPoints{0/0/B,5/0/C,2/3/A}
-				\tkzCentroid(A,B,C)\tkzGetPoint{G}
-				\coordinate (M) at ($(B)!0.5!(C)$);
-				\tkzDrawPoints[size=2,fill=black](A,B,C,M,G)
-				\tkzDrawSegments(A,B B,C C,A A,M G,B G,C)
-				\tkzMarkSegments[mark=x](B,M M,C)
-				\tkzLabelPoints[above](A)
-				\tkzLabelPoints[below left](B)
-				\tkzLabelPoints[below right](C)
-				\tkzLabelPoints[below](M)
-				\tkzLabelPoints[above right](G)
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round,
+				mark x/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw (-2pt,-2pt)--(2pt,2pt) (-2pt,2pt)--(2pt,-2pt);}}}]
+				\path
+				(0,0) coordinate (B)
+				(5,0) coordinate (C)
+				(2,3) coordinate (A)
+				($(B)!0.5!(C)$) coordinate (M)
+				($(A)!2/3!(M)$) coordinate (G);
+				\draw (A)--(B)--(C)--cycle (A)--(M) (G)--(B) (G)--(C);
+				\draw[mark x] (B)--(M);
+				\draw[mark x] (M)--(C);
+				\foreach \x/\g in {A/90,B/-135,C/-45,M/-90,G/45}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 	}}
 \end{ex}
@@ -165,18 +171,19 @@
 			Từ đó ta có $\dfrac{AI}{AI+IC}=\dfrac{1}{1+2}=\dfrac{1}{3}$.\\
 			Vậy $\vec{AI}=\dfrac{1}{3}\vec{AC}$.
 		}{
-			\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-				\tkzDefPoints{0/0/A,4/0/B,5/2.5/C,1/2.5/D}
-				\coordinate (M) at ($(A)!0.5!(B)$);
-				\tkzInterLL(A,C)(D,M)\tkzGetPoint{I}
-				\tkzDrawSegments(A,B B,C C,D D,A A,C D,M)
-				\tkzDrawPoints[size=5,fill=black](A,B,C,D,M,I)
-				\tkzLabelPoints[below left](A)
-				\tkzLabelPoints[](B)
-				\tkzLabelPoints[left,yshift=3pt](I)
-				\tkzLabelPoints[below](M)
-				\tkzLabelPoints[above right](C)
-				\tkzLabelPoints[above left](D)
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,0) coordinate (A)
+				(4,0) coordinate (B)
+				(5,2.5) coordinate (C)
+				(1,2.5) coordinate (D)
+				($(A)!0.5!(B)$) coordinate (M);
+				\path[name path=ac] (A)--(C);
+				\path[name path=dm] (D)--(M);
+				\path[name intersections={of=ac and dm, by=I}];
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (D)--(M);
+				\foreach \x/\g in {A/-135,B/-45,M/-90,C/45,D/135,I/160}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 	}}
 \end{ex}
@@ -266,21 +273,23 @@
 			Khi đó \\ $\left|\overrightarrow{AB}+4\overrightarrow{AC}\right| = \left|\overrightarrow{AB} +\overrightarrow{AD}\right| = \left|\overrightarrow{AE}\right| = \sqrt{a^2+(4a)^2} = a\sqrt{17}$.
 		}
 		{
-			\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round,
-				line cap=round,>=stealth]
-				\tkzInit[xmin=-0.5,ymin=-0.5,xmax=8.5,ymax=3.0]\tkzClip
-				%\pgfresetboundingbox
-				\tkzDefPoints{0/0/A,2/0/C}
-				\tkzDefPointBy[rotation = center A angle 90](C)\tkzGetPoint{B}
-				\tkzDefPointBy[homothety = center A ratio 4](C)\tkzGetPoint{D}
-				\tkzDefPointBy[translation = from A to B](D)\tkzGetPoint{E}
-				\tkzDrawSegments[->](A,B A,D A,E A,C)
-				\tkzDrawSegments(B,C)
-				\tkzDrawSegments[dashed](E,B E,D)
-				\tkzDrawPoints(A,B,C,D,E)
-				\tkzLabelPoints[below](A,D,C)
-				\tkzLabelPoints[above](B,E)
-				\tkzMarkRightAngles(C,A,B)
+			\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round, >=stealth]
+				\clip (-0.5,-0.5) rectangle (8.5,3.0);
+				\path
+				(0,0) coordinate (A)
+				(2,0) coordinate (C)
+				($(A)!1!90:(C)$) coordinate (B)
+				($(A)!4!(C)$) coordinate (D)
+				($(D)+(B)-(A)$) coordinate (E);
+				\draw[->] (A)--(B);
+				\draw[->] (A)--(D);
+				\draw[->] (A)--(E);
+				\draw[->] (A)--(C);
+				\draw (B)--(C);
+				\draw[dashed] (E)--(B) (E)--(D);
+				\pic[draw, angle radius=2mm] {right angle=C--A--B};
+				\foreach \x/\g in {A/-90,C/-90,D/-90,B/90,E/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
@@ -301,7 +310,8 @@
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}\\
+\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
 \Opensolutionfile{ans}[ans/0H4-B3-2]
 \begin{ex}%[0H1B3-1]
 	Cho $\overrightarrow{a}$ và $\overrightarrow{b}$ là các vectơ khác $\overrightarrow{0}$ sao cho $\overrightarrow{a}=\dfrac{2018}{2019}\overrightarrow{b}$. Xét tính đúng sai của các khẳng định sau:
@@ -321,16 +331,13 @@
 			%------------máy bay
 			\tikzset{maybay/.pic={
 					%Đuôi máy bay
-					\def\D{  (-2,-.45)--(-2.36,.24)--(-2.2,.3)--(-1.35,-.25)--cycle
-						;}
+					\def\D{ (-2,-.45)--(-2.36,.24)--(-2.2,.3)--(-1.35,-.25)--cycle}
 					\draw \D;
 					\fill[brown!40!] \D;
 					
 					%Quạt máy bay
-					\def\Q{  (.15,-.1)
-						..controls +(-140:0.1) and +(140:0.1) .. (.2,-.35)--(.8,-.17)--(.7,.07)--cycle
-						
-						;}
+					\def\Q{ (.15,-.1)
+						..controls +(-140:0.1) and +(140:0.1) .. (.2,-.35)--(.8,-.17)--(.7,.07)--cycle}
 					\draw \Q;
 					\draw[xshift=.5cm] \Q;
 					\fill[brown!40!,xshift=.5cm] \Q;
@@ -338,25 +345,23 @@
 					\draw[rotate=-70,xshift=-.23cm,yshift=1.27cm] (.7,-.1) ellipse (.12cm and .07cm);
 					
 					%Thân máy bay
-					\def\T{  (-2.1,-.5)
+					\def\T{ (-2.1,-.5)
 						..controls +(40:0) and +(-170:0.7) .. (2,.74)
 						..controls +(-40:0) and +(170:0.3) .. (2.55,.7)
 						..controls +(-150:0) and +(30:.65) .. (2.1,.3)
 						..controls +(-150:0) and +(-18:1.25) .. (-2.1,-.6)
 						..controls +(90:0) and +(-90:0) .. (-2.1,-.51)
-						-- (-2.5,-.52)--cycle;
-					}
+						-- (-2.5,-.52)--cycle}
 					\draw \T;
 					\fill[brown!70!] \T;
 					%Cánh máy bay
-					\def\C{  (.5,.05)
+					\def\C{ (.5,.05)
 						..controls +(170:0) and +(-10:0) .. (-1.48,.12)
 						..controls +(-80:0) and +(170:0.02) .. (-1.65,.3)
 						..controls +(180:0) and +(0:0) .. (-1.77,.3)
 						..controls +(-80:0) and +(110:0) .. (-1.64,.12)
 						..controls +(-35:0) and +(145:0) .. (-.2,-.17)
-						--cycle
-						;}
+						--cycle}
 					\draw \C;
 					\fill[brown!40!] \C;
 					%Quạt sau
@@ -455,12 +460,13 @@
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}\\
+\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}
+
 \Opensolutionfile{ans}[ans/0H4-B3-3]
 
 
 \begin{ex}%[GHK1, THPT Lương Thế Vinh CS1 - Hà Nội, 2019]%[Dương BùiĐức, 10-EX-1-19]%[0H1K3-1]%
-	Cho tam giác vuông cân $ABC$ với $AB=AC=\sqrt{5}$. Tính $\big|2\vec{AB}+\vec{AC}\big|$.\\
+	Cho tam giác vuông cân $ABC$ với $AB=AC=\sqrt{5}$. Tính $\big|2\vec{AB}+\vec{AC}\big|$.
 	\shortans[oly]{$5$}
 		\loigiai{
 		\immini{
@@ -469,7 +475,7 @@
 			AE=2\sqrt{5}\Rightarrow AD=\sqrt{AE^{2}+AC^{2}}=5.
 			\]
 		}{
-			\begin{tikzpicture}[line join=round, line cap=round,font=\small]
+			\begin{tikzpicture}[line join=round, line cap=round, font=\small]
 				\pgfmathsetmacro\h{1}
 				\pgfmathsetmacro\goc{45}
 				\pgfmathsetmacro\x{3*\h}
@@ -478,49 +484,54 @@
 				\pgfmathsetmacro\xmax{1.5*\x}
 				\pgfmathsetmacro\ymin{-1.8*\y}
 				\pgfmathsetmacro\ymax{1.2*\y}
-				\clip(\xmin-0.01,\ymin-0.01)rectangle(\xmax+0.01,\ymax+0.01);
-				\tkzDefPoint(0,0){B}
-				\tkzDefShiftPoint[B](0:\x){b}
-				\tkzDefShiftPoint[B](\goc:\y){A}
-				\tkzDefLine[orthogonal=through A](A,B)\tkzGetPoint{a}
-				\tkzInterLL(A,a)(B,b)\tkzGetPoint{C}
-				\tkzDefPointsBy[homothety = center A ratio 2](B){E}
-				\coordinate (D) at ($(C)+(E)-(A)$);
-				\tkzDrawPoints[fill=black](A,B,C,E,D)
-				\draw (A)--(E)--(D)--(C)--cycle;
-				\draw (B)--(C);
-				\tkzDrawSegment[->,dashed](A,D)
-				\tkzLabelPoints[below](B,C,E,D)
-				\tkzLabelPoints[above](A)
-				\tkzMarkRightAngles(C,A,B)
+				\clip (\xmin-0.01,\ymin-0.01) rectangle (\xmax+0.01,\ymax+0.01);
+				\path
+				(0,0) coordinate (B)
+				(0:\x) coordinate (b)
+				(\goc:\y) coordinate (A)
+				($(A)!1!-90:(B)$) coordinate (a);
+				\path[name path=aa] ($(A)!-1!(a)$)--($(A)!2!(a)$);
+				\path[name path=bb] (B)--(b);
+				\path[name intersections={of=aa and bb, by=C}];
+				\path
+				($(A)!2!(B)$) coordinate (E)
+				($(C)+(E)-(A)$) coordinate (D);
+				\draw (A)--(E)--(D)--(C)--cycle (B)--(C);
+				\draw[->, dashed] (A)--(D);
+				\pic[draw, angle radius=2mm] {right angle=C--A--B};
+				\foreach \x/\g in {B/-90,C/-90,E/-90,D/-90,A/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
 \end{ex}
 
 \begin{ex}%[Tex hóa BTN 10]%[Người soạn:Ngụy Như Thái -PB:Nguyễn Tài Tuệ]%[0H1B3-1]%
-	Cho tam giác $ABC$ đều có cạnh $AB=5$, $H$ là trung điểm của $BC$. Tính $\left|\vec{CA}-\vec{HC}\right|$ (kết quả làm tròn đến 1 chữ số thập phân).\\
-	\shortans[oly]{$6,6$}
+	Cho tam giác $ABC$ đều có cạnh $AB=5$, $H$ là trung điểm của $BC$. Tính $\left|\vec{CA}-\vec{HC}\right|$ (kết quả làm tròn đến 1 chữ số thập phân).
+	\shortans[oly]{$6{,}6$}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\footnotesize,scale=1]
-				\tkzDefPoints{0/0/B, 3/5/A}
-				\tkzDefEquilateral(A,B)\tkzGetPoint{C}
-				\coordinate (H) at ($(B)!.5!(C)$);
-				\coordinate (E) at ($(A)!.5!(H)$);
-				\draw (A)node[above]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--(A)--(E)node[above left]{$E$}--(H)node[below]{$H$}--(C)--(E);
-				\tkzMarkRightAngle[size=0.3,fill=gray!20](E,H,C)
-				\tkzDrawPoints[size=7,fill=black](A,B,C,H,E)
+			\begin{tikzpicture}[>=stealth, line join=round, line cap=round, font=\footnotesize, scale=1]
+				\path
+				(0,0) coordinate (B)
+				(3,5) coordinate (A)
+				($(A)!1!60:(B)$) coordinate (C)
+				($(B)!0.5!(C)$) coordinate (H)
+				($(A)!0.5!(H)$) coordinate (E);
+				\draw (A)--(B)--(C)--cycle (A)--(H) (C)--(E);
+				\pic[draw, fill=gray!20, angle radius=3mm] {right angle=E--H--C};
+				\foreach \x/\g in {A/90,B/-135,C/-45,E/135,H/-90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
-		Ta có: $\left|\vec{CA}-\vec{HC}\right|=\left|\vec{CA}+\vec{CH}\right|=\left|2\vec{CE}\right|=2CE$ (với $E$ là trung điểm của $AH$).\newline
-		Ta lại có: $AH=\dfrac{5\sqrt 3}{2}$ ($\Delta ABC$ đều, $AH$ là đường cao).\newline
-		Trong tam giác $HEC$ vuông tại $H$, có:\newline
-		$EC=\sqrt{C{H^2}+H{E^2}}=\sqrt{2.5^2+\left(\dfrac{5\sqrt 3}{4}\right)^2}=\dfrac{5\sqrt 7}{4}$ $\Rightarrow\left|\vec{CA}-\vec{HC}\right|=2CE=\dfrac{5\sqrt 7}{2} \approx6,6$.}
+		Ta có: $\left|\vec{CA}-\vec{HC}\right|=\left|\vec{CA}+\vec{CH}\right|=\left|2\vec{CE}\right|=2CE$ (với $E$ là trung điểm của $AH$).\\
+		Ta lại có: $AH=\dfrac{5\sqrt 3}{2}$ ($\Delta ABC$ đều, $AH$ là đường cao).\\
+		Trong tam giác $HEC$ vuông tại $H$, có:\\
+		$EC=\sqrt{C{H^2}+H{E^2}}=\sqrt{2{,}5^2+\left(\dfrac{5\sqrt 3}{4}\right)^2}=\dfrac{5\sqrt 7}{4}$ $\Rightarrow\left|\vec{CA}-\vec{HC}\right|=2CE=\dfrac{5\sqrt 7}{2} \approx 6{,}6$.}
 \end{ex}
 
 \begin{ex}%[0H5V3-5]
-	Cho hình bình hành $ABCD$. Gọi $M$ là trung điểm của cạnh $BC$. Biết rằng $\vec{AM}=x\vec{AB}+y\vec{AD}$. Tính $2x+y$ (làm tròn đến chữ số thập phân thứ hai).\\
+	Cho hình bình hành $ABCD$. Gọi $M$ là trung điểm của cạnh $BC$. Biết rằng $\vec{AM}=x\vec{AB}+y\vec{AD}$. Tính $2x+y$ (làm tròn đến chữ số thập phân thứ hai).
 	\shortans[oly]{$2{,}50$}
 	\loigiai{
 		\immini{Ta có
@@ -558,8 +569,8 @@
 		\item [] $3\vec{NC}=\vec{NA}$,
 		\item [] $\vec{PA}=k\vec{PB}$, với $k \ne 1$.
 	\end{listEX}
-Tìm $k$ để ba điểm $M$, $N$, $P$ thẳng hàng.\\
-	\shortans[oly]{$-1,5$}
+Tìm $k$ để ba điểm $M$, $N$, $P$ thẳng hàng.
+	\shortans[oly]{$-1{,}5$}
 	\loigiai{
 		Có $\vec{NM}=\dfrac{1}{3}\vec{NB}+\dfrac{2}{3}\vec{NC}$ và $\vec{NP}=\dfrac{1}{1-k}\vec{NA}-\dfrac{k}{1-k}\vec{NB}=-\dfrac{k}{1-k}\vec{NB}+\dfrac{3}{1-k}\vec{NC}$.\\
 		Do đó $M$, $N$, $P$ thẳng hàng khi
@@ -568,7 +579,7 @@ Tìm $k$ để ba điểm $M$, $N$, $P$ thẳng hàng.\\
 \end{ex}
 
 \begin{ex}%[0H1K3-7]
-	Cho $\triangle ABC$ có trọng tâm $G$, $H$ là chân đường cao kẻ từ $A$ sao cho $\overrightarrow{BH}=\dfrac{1}{3}\overrightarrow{HC}$. Điểm $M$ di động trên $BC$ sao cho $\overrightarrow{BM}=x\overrightarrow{BC}$. Tìm $x$ sao cho $\left|\overrightarrow{MA}+\overrightarrow{GC}\right|$ nhỏ nhất (kết quả làm trong 2 chữ số thập phân).\\
+	Cho $\triangle ABC$ có trọng tâm $G$, $H$ là chân đường cao kẻ từ $A$ sao cho $\overrightarrow{BH}=\dfrac{1}{3}\overrightarrow{HC}$. Điểm $M$ di động trên $BC$ sao cho $\overrightarrow{BM}=x\overrightarrow{BC}$. Tìm $x$ sao cho $\left|\overrightarrow{MA}+\overrightarrow{GC}\right|$ nhỏ nhất (kết quả làm tròn đến 2 chữ số thập phân).
 	\shortans[oly]{$0{,}83$}
 	\loigiai{
 		\immini{$\left|\overrightarrow{MA}+\overrightarrow{GC}\right|=\left|\overrightarrow{MA}+\overrightarrow{AG}+\overrightarrow{BG}\right|=\left|\overrightarrow{MG}+\overrightarrow{BG}\right|=2\left|\overrightarrow{GI}\right|$, với $I$ là trung điểm $BM$. \\
@@ -578,25 +589,21 @@ Tìm $k$ để ba điểm $M$, $N$, $P$ thẳng hàng.\\
 			Vì $G$ là trọng tâm nên $HI=\dfrac{2}{3}FH$ (2). \\
 			Từ $(1)$ và $(2)$ suy ra: $BI=\dfrac{5}{6}BF \Leftrightarrow BM=\dfrac{5}{6}BC \Rightarrow \overrightarrow{BM}=\dfrac{5}{6}\overrightarrow{BC}$. \\
 			Vậy $x=\dfrac{5}{6}$.}
-		{\begin{tikzpicture}[scale=0.9, line join=round, line cap=round]
-				\tkzDefPoints{1.2/3.5/A,0/0/B,5/0/C}
-				\tkzCentroid(A,C,B)\tkzGetPoint{G}
-				\tkzDefPointBy[projection=onto C--B](A)\tkzGetPoint{a}
-				\coordinate (F) at ($(C)!0.5!(B)$);
-				\coordinate (E) at ($(A)!1/2!(C)$);
-				\coordinate (M) at ($(B)!0.8!(C)$);
-				\tkzInterLL(A,F)(B,E)\tkzGetPoint{G}
-				\tkzDefPointBy[projection=onto C--B](G)\tkzGetPoint{i}
-				\tkzInterLL(A,a)(B,C)\tkzGetPoint{H}
-				\tkzInterLL(G,i)(B,C)\tkzGetPoint{I}
-				\tkzDrawPolygon(A,C,B)
-				\tkzDrawSegments(A,F A,H G,I)
-				\tkzDrawPoints[fill=black](A,C,B,F,G,H,I,M)
-				\tkzLabelPoints[below](C,F,B,H,I,M)
-				\tkzLabelPoints[above](A)
-				%\tkzLabelPoints[above left](E)
-				\tkzLabelPoints[above right](G)
-				\tkzMarkRightAngle[size=0.2](A,H,C)
+		{\begin{tikzpicture}[scale=0.9, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(1.2,3.5) coordinate (A)
+				(0,0) coordinate (B)
+				(5,0) coordinate (C)
+				($(C)!0.5!(B)$) coordinate (F)
+				($(A)!0.5!(C)$) coordinate (E)
+				($(B)!0.8!(C)$) coordinate (M)
+				($(A)!2/3!(F)$) coordinate (G)
+				($(C)!(A)!(B)$) coordinate (H)
+				($(C)!(G)!(B)$) coordinate (I);
+				\draw (A)--(C)--(B)--cycle (A)--(F) (A)--(H) (G)--(I);
+				\pic[draw, angle radius=2mm] {right angle=A--H--C};
+				\foreach \x/\g in {C/-90,F/-90,B/-90,H/-90,I/-90,M/-90,A/90,G/45}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	}
 \end{ex}

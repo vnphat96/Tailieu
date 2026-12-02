@@ -1,6 +1,7 @@
 \subsection{BÀI TẬP TRẮC NGHIỆM}
 
-\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}\\
+\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
 \setcounter{ex}{0}
 \Opensolutionfile{ans}[ans/0H4-B2-1]
 \begin{ex}%[0H1Y2-2]
@@ -22,7 +23,7 @@
 	{$IA=IB$}
 	{\True $\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$}
 	\loigiai{
-		Điều kiện cần và đủ để $I$ là trung điểm của đoạn $AB$ là$\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$.
+		Điều kiện cần và đủ để $I$ là trung điểm của đoạn $AB$ là $\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$.
 	}
 \end{ex}
 
@@ -75,14 +76,17 @@
 			Hay $O$ là trung điểm của $AB$. (như hình vẽ)
 		}
 		{
-			\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-				\tkzDefPoints{0/0/O,-3/0/A}
-				\tkzDefPointBy[translation = from A to O](O)    \tkzGetPoint{B}
-				\draw[->] (O)--(A);
-				\draw[->] (O)--(B);
-				\tkzLabelPoints[below](A,B,O)
-				\tkzDrawPoints[fill=black](O)
-				\tkzMarkSegments[mark=x](O,A O,B)
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round,
+				mark x/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw (-2pt,-2pt)--(2pt,2pt) (-2pt,2pt)--(2pt,-2pt);}}}]
+				\path
+				(0,0) coordinate (O)
+				(-3,0) coordinate (A)
+				($(A)!2!(O)$) coordinate (B);
+				\draw[->, mark x] (O)--(A);
+				\draw[->, mark x] (O)--(B);
+				\fill (O) circle (1.5pt);
+				\foreach \x/\g in {A/-90,B/-90,O/-90}
+					\path (\x) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
@@ -107,15 +111,17 @@
 		{\True $\overrightarrow{BC}$}
 		{$\overrightarrow{AC}$}
 	}{
-		\begin{tikzpicture}[scale=0.7, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,4/0/B,5/2/C}
-			\tkzDefPointBy[translation=from B to C](A)\tkzGetPoint{D}
-			\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
-			\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,D,O)
-			\tkzLabelPoints[below,font=\footnotesize](A, B, O)
-			\tkzLabelPoints[above,font=\footnotesize](C,D)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(4,0) coordinate (B)
+			(5,2) coordinate (C)
+			($(A)+(C)-(B)$) coordinate (D)
+			($(A)!0.5!(C)$) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\foreach \x/\g in {A/-90,B/-90,O/-90,C/90,D/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 		Ta có $\overrightarrow{AO}-\overrightarrow{DO}=\overrightarrow{AO}+\overrightarrow{OD}=\overrightarrow{AD}=\overrightarrow{BC}$.
 	}
@@ -129,15 +135,17 @@
 		{$\overrightarrow{OA}+\overrightarrow{CO}=\overrightarrow{0}$}
 		{$\overrightarrow{AO}+\overrightarrow{OC}=\overrightarrow{0}$}
 	}{
-		\begin{tikzpicture}[scale=0.7, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,4/0/B,5/2/C}
-			\tkzDefPointBy[translation=from B to C](A)\tkzGetPoint{D}
-			\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
-			\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,D,O)
-			\tkzLabelPoints[below,font=\footnotesize](A, B, O)
-			\tkzLabelPoints[above,font=\footnotesize](C,D)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(4,0) coordinate (B)
+			(5,2) coordinate (C)
+			($(A)+(C)-(B)$) coordinate (D)
+			($(A)!0.5!(C)$) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\foreach \x/\g in {A/-90,B/-90,O/-90,C/90,D/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 		Ta có $ABCD$ là hình bình hành nên $O$ là trung điểm của $AC$.\\
 		Vậy $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{0}$.
@@ -208,22 +216,24 @@
 			\end{eqnarray*}
 		}
 		{\begin{tikzpicture}[scale=0.6, font=\footnotesize, line join=round, line cap=round, >=stealth]
-				\tkzDefPoints{0/0/A,4/0/B,0/3/D,4/3/C}
-				\tkzDrawSegments(A,B B,C C,D D,A)
-				\tkzDrawPoints(A,B,C,D)
-				\tkzLabelPoints[above left](D)
-				\tkzLabelPoints[above right](C)
-				\tkzLabelPoints[below left](A)
-				\tkzLabelPoints[below right](B)
-				\draw[->](A)--(B);
-				\draw[->](A)--(D);
-				\draw[->](A)--(C);
-	\end{tikzpicture}}}
+				\path
+				(0,0) coordinate (A)
+				(4,0) coordinate (B)
+				(0,3) coordinate (D)
+				(4,3) coordinate (C);
+				\draw (B)--(C)--(D);
+				\draw[->] (A)--(B);
+				\draw[->] (A)--(D);
+				\draw[->] (A)--(C);
+				\foreach \x/\g in {D/135,C/45,A/-135,B/-45}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}}
 \end{ex}
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}\\
+\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
 \Opensolutionfile{ans}[ans/0H4-B2-2]
 
 \begin{ex}%[0H5H2-2]%Câu 2
@@ -291,7 +301,7 @@
 \end{ex}
 
 \begin{ex}%[0H1K2-5]%
-	Cho tam giác đều $ABC$ có cạnh bằng $a$ , trọng tâm $G$ . Gọi $M$, $I$ lần lượt là trung điểm của $BC$ và $AC$. Xét tính đúng sai của các khẳng định sau:
+	Cho tam giác đều $ABC$ có cạnh bằng $a$, trọng tâm $G$. Gọi $M$, $I$ lần lượt là trung điểm của $BC$ và $AC$. Xét tính đúng sai của các khẳng định sau:
 	\choiceTF
 	{\True $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$}
 	{$\vec{AB}+\vec{AC}=\vec{AM}$}
@@ -299,18 +309,18 @@
 	{\True $\left|\vec{AB}-\vec{GC}\right|=\dfrac{2a\sqrt 3}{3}$}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\footnotesize,scale=1]
-				\tkzDefPoints{0/0/B, 5/0/C, 2.5/4/A}
-				\coordinate (I) at ($(A)!0.5!(C)$);
-				\coordinate (M) at ($(B)!0.5!(C)$);
-				\tkzCentroid(A,B,C)\tkzGetPoint{G}
-				\tkzDefPointBy[symmetry = center I](G) \tkzGetPoint{D}
-				\tkzDrawPoints(A,B,C,I,G,D)
-				\tkzLabelPoints[above](A,I)
-				\tkzLabelPoints[left](G,B)
-				\tkzLabelPoints[right](C,D)
-				\tkzLabelPoints[below](M)
-				\tkzDrawSegments(A,B B,C A,C A,M G,C A,D D,C B,D)
+			\begin{tikzpicture}[>=stealth, line join=round, line cap=round, font=\footnotesize, scale=1]
+				\path
+				(0,0) coordinate (B)
+				(5,0) coordinate (C)
+				(2.5,4) coordinate (A)
+				($(A)!0.5!(C)$) coordinate (I)
+				($(B)!0.5!(C)$) coordinate (M)
+				($(A)!2/3!(M)$) coordinate (G)
+				($(G)!2!(I)$) coordinate (D);
+				\draw (A)--(B)--(C)--cycle (A)--(M) (G)--(C) (A)--(D) (D)--(C) (B)--(D);
+				\foreach \x/\g in {A/90,I/90,G/180,B/180,C/0,D/0,M/-90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
 	\begin{itemchoice}
@@ -370,14 +380,15 @@
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}\\
+\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}
+
 \Opensolutionfile{ans}[ans/0H4-B2-3]
 
 \begin{ex}%[Phạm Tuấn]%[941-960-YouTuTu]%[0H1K2-5]%
 	Cho ba vectơ $\vec{u}$, $\vec{v}$ và $\vec{w}$ như hình vẽ. Biết mỗi ô vuông có
 	kích thước $1\mathrm{cm} \times 1\mathrm{cm}$, tính độ  dài của vectơ
-	$\vec{a} = \vec{u} + \vec{v} + \vec{w}$ (kết quả tính theo đơn vị cm và làm tròn đến 2 chữ số thập phân).\\
-	\shortans[oly]{$3,16$}
+	$\vec{a} = \vec{u} + \vec{v} + \vec{w}$ (kết quả tính theo đơn vị cm và làm tròn đến 2 chữ số thập phân).
+	\shortans[oly]{$3{,}16$}
 	\begin{center}
 		\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\footnotesize,scale=1]
 			\draw [xstep=1cm,ystep=1cm] (-0.16,-1.72) grid (7.6,2.26);
@@ -391,49 +402,52 @@
 	\end{center}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[>=stealth,line join=round,line cap=round,font=\footnotesize,scale=1]
-				\draw [xstep=1cm,ystep=1cm] (-0.16,-1.72) grid (7.6,2.26);
-				%\coordinate (A) at (1,1); \coordinate (B) at (3,1);
-				%\coordinate (C) at (2,-1); \coordinate (D) at (4,0);
-				\coordinate (E) at (7,1); \coordinate (F) at (6,-1);
-				\coordinate (G) at (5,0); \coordinate (I) at (3,0);
-				% \draw[->,very thick,dashed] (A)--(B); \draw (1.8,1) node[above] {$\vec{u}$} ;
-				%\draw[->,very thick] (C)--(D); \draw (2.8,-0.6) node[above] {$\vec{v}$} ;
-				\draw[->,very thick] (E)--(F);
-				\draw[->,very thick] (G)--(E);
-				\draw[->,very thick] (I)--(G);
-				\draw[->,very thick,dashed] (I)--(F);
-				\tkzLabelPoints[above](I,G,E)
-				\tkzLabelPoints[below](F)
+			\begin{tikzpicture}[>=stealth, line join=round, line cap=round, font=\footnotesize, scale=1]
+				\draw [xstep=1cm, ystep=1cm] (-0.16,-1.72) grid (7.6,2.26);
+				\path
+				(7,1) coordinate (E)
+				(6,-1) coordinate (F)
+				(5,0) coordinate (G)
+				(3,0) coordinate (I);
+				\draw[->, very thick] (E)--(F);
+				\draw[->, very thick] (G)--(E);
+				\draw[->, very thick] (I)--(G);
+				\draw[->, very thick, dashed] (I)--(F);
+				\foreach \x/\g in {I/90,G/90,E/90,F/-90}
+					\path (\x) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
 		Dựng $\vec{IG}=\vec{u}$, $\vec{GE}=\vec{v}$, $\vec{EF}=\vec{w}$ như hình vẽ.\\
-		Khi đó, $\vec{a} = \vec{u} + \vec{v} + \vec{w}=\vec{IF}.$ Suy ra $\left|\vec{a}\right|=IF=\sqrt{10}\approx3,16$ cm.
+		Khi đó, $\vec{a} = \vec{u} + \vec{v} + \vec{w}=\vec{IF}.$ Suy ra $\left|\vec{a}\right|=IF=\sqrt{10}\approx 3{,}16$ cm.
 	}
 \end{ex}
 
 \begin{ex}
-	Cho $\triangle ABC$ vuông tại $A$ có $AB=AC=2$ cm. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$ (kết quả tính theo đơn vị cm và làm tròn đến 2 chữ số thập phân).\\
-	\shortans[oly]{$2,83$}
+	Cho $\triangle ABC$ vuông tại $A$ có $AB=AC=2$ cm. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$ (kết quả tính theo đơn vị cm và làm tròn đến 2 chữ số thập phân).
+	\shortans[oly]{$2{,}83$}
 	\loigiai{
 		\immini{Ta có $\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AD}$. Khi đó $\left|\overrightarrow{AB}+\overrightarrow{AC}\right| = \left|\overrightarrow{AD}\right| = AD$.\\
-			Theo định lý Py-ta-go ta có $AD = \sqrt{AB^2+AC^2} = 2\sqrt{2} \approx 2,83$.}{
-			\begin{tikzpicture}
-				\tkzDefPoints{0/3/B,0/0/A,3/0/C,3/3/D}
-				\tkzLabelPoints[above left](B)
-				\tkzLabelPoints[above right](D)
-				\tkzLabelPoints[below left](A)
-				\tkzLabelPoints[below right](C)
-				\tkzDrawPoints(A,B,C)
-				\tkzDrawSegments(B,C B,D C,D)
-				\tkzDrawSegments[->](A,B A,C A,D)
-		\end{tikzpicture}}
+			Theo định lý Py-ta-go ta có $AD = \sqrt{AB^2+AC^2} = 2\sqrt{2} \approx 2{,}83$.}{
+			\begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,3) coordinate (B)
+				(0,0) coordinate (A)
+				(3,0) coordinate (C)
+				(3,3) coordinate (D);
+				\draw (B)--(C) (B)--(D) (C)--(D);
+				\draw[->] (A)--(B);
+				\draw[->] (A)--(C);
+				\draw[->] (A)--(D);
+				\foreach \x/\g in {A/-135,B/135,C/-45}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+				\path (D) +(45:3mm) node {$D$};
+			\end{tikzpicture}}
 	}
 \end{ex}
 
 \begin{ex}
-	\immini[thm]{Cho ba lực $\vec{F}_1=\overrightarrow{M A}$, $\overrightarrow{F_2}=\overrightarrow{M B}$, $\overrightarrow{F_3}=\overrightarrow{M C}$ cùng tác động vào một vật tại điểm $M$ và vật đứng yên như hình vẽ. Biết cường độ của lực $\vec{F}_1$ là $50 N$, $\widehat{A M B}=120^{\circ}$, $\widehat{A M C}=150^{\circ}$. Cường độ của lực $\vec{F}_3$ bằng bao nhiêu? (kết quả tính bằng đơn vị N làm tròn đến 1 chữ số thập phân)\\
-	\shortans[oly]{$43,3$}}{
+	\immini[thm]{Cho ba lực $\vec{F}_1=\overrightarrow{M A}$, $\overrightarrow{F_2}=\overrightarrow{M B}$, $\overrightarrow{F_3}=\overrightarrow{M C}$ cùng tác động vào một vật tại điểm $M$ và vật đứng yên như hình vẽ. Biết cường độ của lực $\vec{F}_1$ là $50$ N, $\widehat{A M B}=120^{\circ}$, $\widehat{A M C}=150^{\circ}$. Cường độ của lực $\vec{F}_3$ bằng bao nhiêu? (kết quả tính bằng đơn vị N làm tròn đến 1 chữ số thập phân)
+	\shortans[oly]{$43{,}3$}}{
 \begin{tikzpicture}[smooth,font=\footnotesize,scale=0.8,>=Latex]
 	\path
 	(0,0) coordinate (M)
@@ -490,42 +504,48 @@ Vẽ hình chữ nhật $M C D B$, có $\widehat{C M D}=180^{\circ}-\widehat{A M
 	\end{tikzpicture}
 \end{center}
 Vì vật đứng yên nên tổng hợp lực tác động vào vật bằng $0 \Rightarrow M D=M A=50$.
-
 $$
-\cos \widehat{C M D}=\frac{M C}{M D} \Rightarrow M C=M D \cdot \cos 30^{\circ}=50 \cdot \frac{\sqrt{3}}{2}=25 \sqrt{3}
+\cos \widehat{C M D}=\dfrac{M C}{M D} \Rightarrow M C=M D \cdot \cos 30^{\circ}=50 \cdot \dfrac{\sqrt{3}}{2}=25 \sqrt{3}.
 $$
-
-
-Vậy $\left|\vec{F}_3\right|=F_3=M C=25 \sqrt{3} N \approx 43,3$ N.
+Vậy $\left|\vec{F}_3\right|=F_3=M C=25 \sqrt{3} \approx 43{,}3$ N.
 }
 \end{ex}
 
 \begin{ex}%[0H1B2-5]
-	\immini[thm]{Người ta thiết kế một bến phà như hình vẽ bên. Khi phà di chuyển từ bờ $M$ sang bờ $N$ với vận tốc $v_1=10$ m/s theo hướng vuông góc với bờ, do nước chảy với vận tốc $v_2=6 $ m/s cùng phương với bờ nên phà sẽ đi theo hướng của vectơ $\overrightarrow{v}$ là vectơ tổng của hai vectơ $\overrightarrow{v}_1$ và $\overrightarrow{v}_2$. Hãy tính vận tốc $v$ (m/s) của phà khi đi từ bờ $M$ sang bờ $N$ (kết quả làm tròn đến 1 chữ số thập phân).\\
-		\shortans[oly]{$11,7$}
+	\immini[thm]{Người ta thiết kế một bến phà như hình vẽ bên. Khi phà di chuyển từ bờ $M$ sang bờ $N$ với vận tốc $v_1=10$ m/s theo hướng vuông góc với bờ, do nước chảy với vận tốc $v_2=6$ m/s cùng phương với bờ nên phà sẽ đi theo hướng của vectơ $\overrightarrow{v}$ là vectơ tổng của hai vectơ $\overrightarrow{v}_1$ và $\overrightarrow{v}_2$. Hãy tính vận tốc $v$ (m/s) của phà khi đi từ bờ $M$ sang bờ $N$ (kết quả làm tròn đến 1 chữ số thập phân).
+		\shortans[oly]{$11{,}7$}
 	}{
-		\begin{tikzpicture}[scale=0.7,line join=round, line cap=round,>=stealth,transform shape]
-			\tkzDefPoints{0/0/M, 0.6/0/A, 0.5/0.3/B, 2.2/0/C, 2.6/0.5/E, 4/0/V1, 0/-1/ttv2, 0/-3/M', 6/0/N'}
-			\tkzDefPointBy[translation=from A to C](B)\tkzGetPoint{D}
-			\tkzDefPointBy[translation=from M to M'](N')\tkzGetPoint{N}
-			\tkzDefPointBy[translation=from M to ttv2](C)\tkzGetPoint{V2}
-			\tkzDefPointBy[translation=from A to C](V2)\tkzGetPoint{V}
+		\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round, >=stealth, transform shape]
+			\path
+			(0,0) coordinate (M)
+			(0.6,0) coordinate (A)
+			(0.5,0.3) coordinate (B)
+			(2.2,0) coordinate (C)
+			(2.6,0.5) coordinate (E)
+			(4,0) coordinate (V1)
+			(0,-1) coordinate (ttv2)
+			(0,-3) coordinate (M')
+			(6,0) coordinate (N')
+			($(B)+(C)-(A)$) coordinate (D)
+			($(N')+(M')-(M)$) coordinate (N)
+			($(C)+(ttv2)-(M)$) coordinate (V2)
+			($(V2)+(C)-(A)$) coordinate (V);
 			\draw[->] (C)--(V1);
 			\draw[->] (C)--(V2);
 			\draw[->] (C)--(V);
-			\tkzDrawLine[add=0.5 and 0.5](M,M')
-			\tkzDrawLine[add=0.5 and 0.5](N,N')
-			\tkzDrawSegments(A,B A,C C,E B,D E,D)
-			\tkzDrawPoints[fill=black](M,N)
-			\node[right] at (V1){$\overrightarrow{v}_1$};
-			\node[below] at (V2){$\overrightarrow{v}_2$};
-			\node[right] at (V){$\overrightarrow{v}$};
-			\tkzLabelPoints[left](M,N)
+			\draw ($(M)!-0.5!(M')$)--($(M)!1.5!(M')$);
+			\draw ($(N)!-0.5!(N')$)--($(N)!1.5!(N')$);
+			\draw (A)--(B) (A)--(C) (C)--(E) (B)--(D) (E)--(D);
+			\node[right] at (V1) {$\overrightarrow{v}_1$};
+			\node[below] at (V2) {$\overrightarrow{v}_2$};
+			\node[right] at (V) {$\overrightarrow{v}$};
+			\foreach \x/\g in {M/180,N/180}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}
 	}
 	\loigiai{
 		Ta có $\overrightarrow{v}=\overrightarrow{v}_1+\overrightarrow{v}_2$. Theo quy tắc hình bình hành ta có $\left|\overrightarrow{v}\right|=\left|\overrightarrow{v}_1+\overrightarrow{v}_2\right|=\sqrt{v_1^2+v_2^2}=\sqrt{36+100}$. \\
-		Suy ra thuyền chạy với vận tốc $\left|\overrightarrow{v}\right|=\sqrt{136}=2\sqrt{34} \approx 11,7$ m/s.}
+		Suy ra thuyền chạy với vận tốc $\left|\overrightarrow{v}\right|=\sqrt{136}=2\sqrt{34} \approx 11{,}7$ m/s.}
 \end{ex}
 
 

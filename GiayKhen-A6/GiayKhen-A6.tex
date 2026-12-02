@@ -1,0 +1,108 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{tgpagella} % Font serif trang trọng hỗ trợ đầy đủ tiếng Việt
+\usepackage{tgheros}   % Font sans-serif hiện đại, sắc nét
+\usepackage[paperwidth=148mm, paperheight=105mm, margin=0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\pagestyle{empty}
+
+% Bảng màu tone Cyan đồng bộ với khung viền nền trắng
+\definecolor{CyanDeep}{HTML}{005B6A}
+\definecolor{CyanMain}{HTML}{009EB3}
+\definecolor{CyanSoft}{HTML}{66C7D6}
+\definecolor{InkDark}{HTML}{1E353D}
+
+% =====================================================================
+% Lệnh tạo 1 trang Giấy Khen khổ A6 ngang (148mm x 105mm)
+% Tham số #1: Tên học sinh (để trống {} sẽ tự hiện dòng chấm để viết tay)
+% Tham số #2: Ngày tháng (để trống {} sẽ hiện dòng chấm ngày/tháng/năm)
+% =====================================================================
+\newcommand{\GiayKhen}[2]{%
+  \newpage
+  \noindent
+  \begin{tikzpicture}[remember picture, overlay]
+    % 1. Ảnh nền khung Cyan đơn giản trên nền trắng
+    \node[anchor=center, inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{khung-giay-khen-A6-cyan.jpg}%
+    };
+
+    % 2. Tên lớp / đơn vị
+    \node[anchor=center, text=CyanDeep]
+      at ([yshift=-25.5mm]current page.north) {%
+        {\sffamily\bfseries\fontsize{10.5}{12}\selectfont
+          \textls[120]{LỚP TOÁN THẦY PHÁT}}%
+      };
+
+    % Đường kẻ trang trí màu Cyan mảnh dưới tên lớp
+    \draw[CyanSoft, line width=0.65pt]
+      ([xshift=-26mm, yshift=-29.5mm]current page.north) --
+      ([xshift=26mm, yshift=-29.5mm]current page.north);
+    \fill[CyanMain]
+      ([yshift=-29.5mm]current page.north) circle (1.2pt);
+
+    % 3. Tiêu đề chính GIẤY KHEN
+    \node[anchor=center, text=CyanMain]
+      at ([yshift=-39.5mm]current page.north) {%
+        {\bfseries\fontsize{24}{26}\selectfont\textls[90]{GIẤY KHEN}}%
+      };
+
+    % 4. Dòng "Khen thưởng học sinh:"
+    \node[anchor=center, text=InkDark]
+      at ([yshift=-50.5mm]current page.north) {%
+        {\itshape\fontsize{11}{13}\selectfont Khen thưởng học sinh:}%
+      };
+
+    % 5. Tên học sinh hoặc dòng chấm để viết tay
+    \if\relax\detokenize{#1}\relax
+      \draw[CyanDeep!70, line width=0.55pt, dash pattern=on 0.6pt off 1.8pt]
+        ([xshift=-44mm, yshift=-61.5mm]current page.north) --
+        ([xshift=44mm, yshift=-61.5mm]current page.north);
+    \else
+      \node[anchor=center, text=CyanDeep]
+        at ([yshift=-59.5mm]current page.north) {%
+          {\bfseries\fontsize{16}{18}\selectfont #1}%
+        };
+      \draw[CyanSoft, line width=0.5pt]
+        ([xshift=-38mm, yshift=-63.5mm]current page.north) --
+        ([xshift=38mm, yshift=-63.5mm]current page.north);
+    \fi
+
+    % 6. Nội dung thành tích
+    \node[anchor=center, text=CyanDeep]
+      at ([yshift=-71.5mm]current page.north) {%
+        {\fontsize{13.5}{16}\selectfont
+          Đã đạt \textcolor{CyanMain}{\bfseries điểm 10} môn Toán}%
+      };
+
+    % 7. Ngày tháng & Chữ ký giáo viên (góc dưới bên phải)
+    \node[anchor=center, text=InkDark!85, align=center]
+      at ([xshift=28mm, yshift=20.5mm]current page.south) {%
+        {\itshape\fontsize{8}{10}\selectfont
+          \if\relax\detokenize{#2}\relax
+            Ngày \ldots\ldots\ tháng \ldots\ldots\ năm 202\ldots
+          \else
+            #2
+          \fi
+        }\\[2.5pt]
+        {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{CyanDeep}
+          GIÁO VIÊN BỘ MÔN}%
+      };
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% --- MẪU TRỐNG ĐỂ IN SẴN VÀ VIẾT TÊN BẰNG TAY ---
+\GiayKhen{}{}
+
+% --- MẪU ĐIỀN SẴN TÊN HÀNG LOẠT (bỏ dấu % để sử dụng) ---
+% \GiayKhen{Nguyễn Minh Anh}{Ngày 26 tháng 11 năm 2026}
+% \GiayKhen{Trần Gia Huy}{Ngày 26 tháng 11 năm 2026}
+
+\end{document}

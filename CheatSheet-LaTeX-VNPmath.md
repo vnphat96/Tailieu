@@ -292,6 +292,7 @@ In bảng đáp án:
 `\inputansbox{10}{ans/<file Phần I>}` · `\inputansbox{4}{ans/<file Phần II>}` · `\inputansbox{6}{ans/<file Phần III>}` · `\inputansbox{5}{ans/<file tự luận>}`
 (`\inputansbox[0]`, `[1]` đổi kiểu hiển thị đáp án Đ/S; `\inputanstab{cols}{file}` cho dạng biểu bảng).
 Trong bộ tài liệu, `\hienDA` / `\anDA` đã bọc sẵn hai lệnh này.
+Trong tài liệu học tập (bài giảng/chuyên đề) không cần xuất bảng đáp án, comment thành `%\indapan{...}{...}`.
 
 > Nếu chưa có file trong `ans/` → chạy build **1 lần**, LaTeX sẽ sinh file rồi lần sau mới in được bảng đáp án.
 
@@ -450,7 +451,8 @@ Chú thích thêm đặt ngay sau: `%Câu 1.`, `%%%============EX_1=============
 - Hệ/hợp: `\heva{}` / `\hoac{}` thay cho `cases`.
 - Tập xác định: `\mathscr{D}`; tập hợp số: `\mathbb{R}`, `\mathbb{N}`, `\mathbb{Z}`.
 - **Dấu phẩy thập phân:** `2{,}4` (không viết `2,4` trần) — quan trọng trong `\shortans{$2{,}4$}`.
-- Dấu cách nghìn: `3\,200`.
+- **Dấu cách nghìn (`3\,200`):** Với số có nhiều hơn 3 chữ số, thêm khoảng trống `\,` thủ công tùy ngữ cảnh (không ép đồng loạt).
+- **Công thức hiển thị (`$$...$$`):** Cho phép dùng `$$...$$`; đặt dấu `.` hoặc `,` kết thúc câu/vế **bên trong** công thức hiển thị (ví dụ `$$x=2.$$`, `$$x=2,$$`) để dấu câu không bị rơi xuống dòng dưới.
 - Chữ trong công thức: `\text{ khi }`, `\text{d}x`, `\text{ (đvdt)}`.
 - Vectơ: `\vec{AB}` hoặc `\overrightarrow{AB}` (đã alias).
 - Kết thúc chứng minh/lời giải: `\qedEX`.
@@ -459,6 +461,7 @@ Chú thích thêm đặt ngay sau: `%Câu 1.`, `%%%============EX_1=============
 ### 11.3 Chữ & trình bày
 
 - Viết tiếng Việt có dấu, câu kết thúc bằng dấu chấm; mỗi ý trong lời giải xuống dòng bằng `\\`.
+- **Tên gọi phi toán học:** Không bọc `$...$` cho các tên gọi thông thường như `lớp 12A`, `lớp 10A`, `công việc A`, `thành phố A, B, C` (không viết `$12A$` hay `$10$A`).
 - Trích dẫn: `\lq\lq ... \rq\rq`.
 - Mục con trong lời giải: `\begin{itemize}...\end{itemize}`, `\begin{enumerate}...`.
 - Nội dung quan trọng: `\indam{...}` (đậm sans).

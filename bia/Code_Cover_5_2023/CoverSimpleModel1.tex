@@ -25,119 +25,126 @@
 \begin{document}
 \thispagestyle{empty}
 \begin{tikzpicture}[overlay,remember picture,transform shape,
-declare function={a=9; b=8;k=0.925;ca=1.5;}]
-\clip (current page.north west) coordinate (A) 
-		rectangle 
-		(current page.south east) coordinate (C);
-\path (current page.north east) coordinate (D) 
-		(current page.south west) coordinate (B) 
-		($ (A)!0.5!(D) $) coordinate (AD)
-		($ (A)!0.5!(B) $) coordinate (AB)
-		($ (C)!0.5!(B) $) coordinate (CB)
-		($ (C)!0.5!(D) $) coordinate (CD)
-		($ (A)!0.5!(C) $) coordinate (AC);
+		declare function={a=9; b=8;k=0.925;ca=1.5;}]
+	\clip (current page.north west) coordinate (A)
+	rectangle
+	(current page.south east) coordinate (C);
+	\path (current page.north east) coordinate (D)
+	(current page.south west) coordinate (B)
+	($ (A)!0.5!(D) $) coordinate (AD)
+	($ (A)!0.5!(B) $) coordinate (AB)
+	($ (C)!0.5!(B) $) coordinate (CB)
+	($ (C)!0.5!(D) $) coordinate (CD)
+	($ (A)!0.5!(C) $) coordinate (AC);
 
-%Gốc trên bên trái
-\path[left color=xanh,right color=xanh!70!white,fill opacity=0.15] (A)--++(0,-4) to [out=-15,in=-120] ++(10,4)--cycle;
-\draw[xanh!90!blue,thick,preaction={transform canvas={shift={(-0.065,-0.065)}},draw=gray!65,ultra thick}] 
+	%Gốc trên bên trái
+	\path[left color=xanh,right color=xanh!70!white,fill opacity=0.15] (A)--++(0,-4) to [out=-15,in=-120] ++(10,4)--cycle;
+	\draw[xanh!90!blue,thick,preaction={transform canvas={shift={(-0.065,-0.065)}},draw=gray!65,ultra thick}]
 	($ (A)+(6,-1.65) $) coordinate (Tam) circle (1.5);
-\fill[xanh,preaction={transform canvas={shift={(-0.05,-0.05)}},fill=gray!75}] ($ (Tam) +(0.5,0)$) circle (1);
-\shade[inner color=xanh, outer color=xanh!20!white,opacity=0.55] ($ (Tam) +(2.5,0)$) ellipse (1.75 and 1.35);
+	\fill[xanh,preaction={transform canvas={shift={(-0.05,-0.05)}},fill=gray!75}] ($ (Tam) +(0.5,0)$) circle (1);
+	\shade[inner color=xanh, outer color=xanh!20!white,opacity=0.55] ($ (Tam) +(2.5,0)$) ellipse (1.75 and 1.35);
 
-%Gốc trên bên phải
-\path ($ (D)+(-1,-1.5) $) node[anchor=north east] (N) 
+	%Gốc trên bên phải
+	\path ($ (D)+(-1,-1.5) $) node[anchor=north east] (N)
 	{\LARGE\bfseries\sffamily LỚP TOÁN THẦY PHÁT};
-\fill[left color=xanh,right color=xanh!10] (N.south west) rectangle ([yshift=-1pt]N.south east);
+	\fill[left color=xanh,right color=xanh!10] (N.south west) rectangle ([yshift=-1pt]N.south east);
 
 
-%%Bốn hình vuông gốc trên bên phải
-\begin{scope}[shift={($ (D)+(-3,-4.5) $)}]
-  %  \foreach \i/\mau in {0/100,1/80,2/70,3/60}{
-  %  		\path[rounded corners=2pt,fill=xanh!\mau,preaction={transform canvas={shift={(-0.05,-0.05)}},fill=gray!\mau}] ({45+90*\i}:0.1) rectangle ({45+90*\i}:{ca});
-  %  }
-   \path (0,0) node[draw=xanh,fill=white,line width=1.5pt,rounded corners=3pt]{\qrcode[height=2.5cm]{https://facebook.com/vu.ngocphat.7}};
-\end{scope}
+	%%Bốn hình vuông gốc trên bên phải
+	\begin{scope}[shift={($ (D)+(-3,-4.5) $)}]
+		%  \foreach \i/\mau in {0/100,1/80,2/70,3/60}{
+		%  		\path[rounded corners=2pt,fill=xanh!\mau,preaction={transform canvas={shift={(-0.05,-0.05)}},fill=gray!\mau}] ({45+90*\i}:0.1) rectangle ({45+90*\i}:{ca});
+		%  }
+		\path (0,0) node[draw=xanh,fill=white,line width=1.5pt,rounded corners=3pt]{\qrcode[height=2.5cm]{https://facebook.com/vu.ngocphat.7}};
+	\end{scope}
 
-%Ba dãy TRÊN, bên trái
-\begin{scope}[shift={($ (A)+(3,-2) $)}]
- \path[top color=xanh,bottom color=violet,path fading=fade top] 
-	 (0,0) coordinate (At)--++(0,-4)--++(-1.25,-1)--++(0,-5)--++(0.075,0)
- 		--++(0,4.975)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
- \fill[xanh] ($ (At)!0.5!(Ah) $) circle (7pt);
- 
-  \path[top color=xanh,bottom color=violet,path fading=fade top] 
-  	(0.5,-2) coordinate (At)--++(0,-3)--++(-1.25,-1)--++(0,-4.5)
-  		--++(0.075,0)--++(0,4.475)--++(1.25,1)--+(0,3.05) coordinate (Ah) --cycle;
-  \fill[xanh] ($ (At)!0.5!(Ah) $) circle (5pt);
-  
-   \path[top color=xanh,bottom color=violet,path fading=fade top] 
-   		(1,-1.5) coordinate (At)--++(0,-3.75)--++(-1.25,-1)--++(0,-4.75)
-   		--++(0.075,0)--++(0,4.725)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
-   \fill[xanh] ($ (At)!0.5!(Ah) $) circle (6pt);
-\end{scope}
-   
- %Ba dãy DƯỚI, bên trái
- \begin{scope}[shift={($ (B)+(3,2) $)},yscale=-1]
-  \path[top color=violet,bottom color=xanh,path fading=fade bot] 
-  (0,0) coordinate (At)--++(0,-4)--++(-1.25,-1)--++(0,-5)--++(0.075,0)
-  	--++(0,4.975)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
-  \fill[xanh] ($ (At)!0.5!(Ah) $) circle (7pt);
-  
-   \path[top color=violet,bottom color=xanh,path fading=fade bot] 
-   (0.5,-2) coordinate (At)--++(0,-3)--++(-1.25,-1)--++(0,-4.5)--++(0.075,0)
-   	--++(0,4.475)--++(1.25,1)--+(0,3.05) coordinate (Ah) --cycle;
-   \fill[xanh] ($ (At)!0.5!(Ah) $) circle (5pt);
-   
-    \path[top color=violet,bottom color=xanh,path fading=fade bot]
-    (1,-1.5) coordinate (At)--++(0,-3.75)--++(-1.25,-1)--++(0,-4.75)
-    --++(0.075,0)--++(0,4.725)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
-    \fill[xanh] ($ (At)!0.5!(Ah) $) circle (6pt);
- \end{scope}
- 
- 
- %%Elip ở giữa
- \begin{scope}[shift={($ (AC) + (2,1)$)}]
- 	\path (0,0) coordinate (TamE);
-    \path[left color=xanh,right color=xanh!75,preaction={transform canvas={shift={(-0.15,-0.15)}},fill=gray!50}] 
-    (30:{a and b}) arc (30:250:{a and b}) coordinate (Bt)--(250:{{k*a} and {k*b}}) arc (250:30:{{k*a} and {k*b}})--cycle;
-    \path ($ (Bt)+(0.5,0) $) node[anchor=west]{\Large\bfseries\sffamily
-      Tên học sinh:\makebox[6.5cm]{\dotfill}
-    };
- \end{scope}   
- 
- \newfont{\ten}{ugqb8v at 27pt}
- \begin{scope}[shift={($ (TamE) + (0,2.75)$)}]
- \nodeshadowed{\ten
-  QUAN HỆ SONG SONG TRONG KG};
- \end{scope}
+	%Ba dãy TRÊN, bên trái
+	\begin{scope}[shift={($ (A)+(3,-2) $)}]
+		\path[top color=xanh,bottom color=violet,path fading=fade top]
+		(0,0) coordinate (At)--++(0,-4)--++(-1.25,-1)--++(0,-5)--++(0.075,0)
+		--++(0,4.975)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (7pt);
 
-%%Hình minh họa
-\path ($ (TamE) + (-0.5,-2.5)$) node[scope fading=south]{
-    \begin{tikzpicture}[scale=0.55, font=\footnotesize, line join=round, line cap=round]
-	\foreach \x\y\t in {0/0/A,-3/-1.5/B,6/0/D,-0.5/5/A'}
-	\coordinate (\t) at (\x,\y);
-	\coordinate (C) at ($(B)+(D)-(A)$);
-	\coordinate (B') at ($(A')+(B)-(A)$);
-	\coordinate (C') at ($(B')+(C)-(B)$);
-	\coordinate (D') at ($(C')+(D)-(C)$);
-	\draw (A')--(B')--(B)--(C)--(C');
-	\draw (A')--(D')--(D);
-	\draw (D')--(C') (C)--(D);
-	\draw (B')--(C') (D)--(D') (B')--(D')--(C)--(B');
-	\draw[dashed] (A)--(B) (A')--(A)--(D) (A')--(B)--(D)--(A') (A)--(C);
-	\foreach \t/\g in {A/180,B/180,C/0,D/0,A'/180,B'/180,C'/0,D'/0} \draw (\t) node[shift={(\g:10pt)}]{$\t$};
-\end{tikzpicture}
-};
+		\path[top color=xanh,bottom color=violet,path fading=fade top]
+		(0.5,-2) coordinate (At)--++(0,-3)--++(-1.25,-1)--++(0,-4.5)
+		--++(0.075,0)--++(0,4.475)--++(1.25,1)--+(0,3.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (5pt);
 
-%%Dãy thông tin phía dưới
-\path (current page.north east) coordinate (D) 
-		(current page.south west) coordinate (B);		
-\foreach[count=\i] \t in {{Tài liệu cập nhật thường xuyên},{Phù hợp nhiều mục tiêu},{Ứng dụng thực tế}}{
-	\path ($ (B)+(10.975,6.975) +({-0.3*\i},{-.9*\i}) $) node[anchor=west,font=\bfseries\sffamily\Large\color{gray!75}]{\textcolor{gray!50}{\rhombusdot}\, \t};
-	\path ($ (B)+(11,7) +({-0.3*\i},{-.9*\i}) $) node[anchor=west,font=\bfseries\sffamily\Large]{\textcolor{xanh}{\rhombusdot}\, \t};
-}
+		\path[top color=xanh,bottom color=violet,path fading=fade top]
+		(1,-1.5) coordinate (At)--++(0,-3.75)--++(-1.25,-1)--++(0,-4.75)
+		--++(0.075,0)--++(0,4.725)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (6pt);
+	\end{scope}
 
-\path ($ (CB) +(0,1.75)$) node[font=\bfseries\sffamily\Large\color{xanh!80!black}]{GV.VŨ NGỌC PHÁT \textendash\ 0962940819};
+	%Ba dãy DƯỚI, bên trái
+	\begin{scope}[shift={($ (B)+(3,2) $)},yscale=-1]
+		\path[top color=violet,bottom color=xanh,path fading=fade bot]
+		(0,0) coordinate (At)--++(0,-4)--++(-1.25,-1)--++(0,-5)--++(0.075,0)
+		--++(0,4.975)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (7pt);
+
+		\path[top color=violet,bottom color=xanh,path fading=fade bot]
+		(0.5,-2) coordinate (At)--++(0,-3)--++(-1.25,-1)--++(0,-4.5)--++(0.075,0)
+		--++(0,4.475)--++(1.25,1)--+(0,3.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (5pt);
+
+		\path[top color=violet,bottom color=xanh,path fading=fade bot]
+		(1,-1.5) coordinate (At)--++(0,-3.75)--++(-1.25,-1)--++(0,-4.75)
+		--++(0.075,0)--++(0,4.725)--++(1.25,1)--+(0,4.05) coordinate (Ah) --cycle;
+		\fill[xanh] ($ (At)!0.5!(Ah) $) circle (6pt);
+	\end{scope}
+
+
+	%%Elip ở giữa
+	\begin{scope}[shift={($ (AC) + (2,1)$)}]
+		\path (0,0) coordinate (TamE);
+		\path[left color=xanh,right color=xanh!75,preaction={transform canvas={shift={(-0.15,-0.15)}},fill=gray!50}]
+		(30:{a and b}) arc (30:250:{a and b}) coordinate (Bt)--(250:{{k*a} and {k*b}}) arc (250:30:{{k*a} and {k*b}})--cycle;
+		\path ($ (Bt)+(0.5,0) $) node[anchor=west]{\Large\bfseries\sffamily
+			Tên học sinh:\makebox[6.5cm]{\dotfill}
+		};
+	\end{scope}
+
+	\newfont{\ten}{ugqb8v at 27pt}
+	\begin{scope}[shift={($ (TamE) + (0,2.75)$)}]
+		\nodeshadowed{\ten
+			GIỚI HẠN - HÀM SỐ LIÊN TỤC};
+	\end{scope}
+
+	%%Hình minh họa
+	\path ($ (TamE) + (-0.5,-2.5)$) node[scope fading=south]{
+		\begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round, >=stealth,teal,scale=0.7]
+			\def\xx{8}
+			\def\yy{4}
+			\pgfmathsetmacro{\gg}{90+atan(\yy/\xx)}
+			\pgfmathsetmacro{\k}{(\xx)^2/((\xx)^2+(\yy)^2)}
+			\tikzset{goc/.pic={
+						\draw(0,0)--(0.25,0)--++(90:0.25)--++(180:0.25)--cycle;
+					}}
+			\draw(0,0) node[left]{$A$}--(0,\yy)node[left]{$B$}--(\xx,0)node[below]{$C$}--cycle;
+			\foreach \i in {1,...,15}{
+					\pgfmathsetmacro{\l}{\xx-(\k)^\i*\xx}
+					\draw (\l,{(\k)^\i*\yy})coordinate(A\i)--(\l,0)coordinate(B\i);
+				}
+			\draw[blue](A1)node[above,scale=(0.9)]{$A_{1}$}pic[yscale=-1,rotate around ={\gg:(A1)},scale=(0.9)^1,magenta]{goc}--(0,0)node[below]{}pic[yscale=-1,rotate around ={-90:(0,0)},scale=(0.9),red]{goc};
+			\foreach \i in {2,...,15}{
+			\pgfmathsetmacro{\a}{int(2*\i-1)}
+			\pgfmathsetmacro{\b}{int(2*\i-2)}
+			\pgfmathsetmacro{\j}{int(\i-1)}
+			\draw[blue](A\i)node[above,scale=(0.9)^\i]{$A_{\a}$}pic[yscale=-1,rotate around ={\gg:(A\i)},scale=(0.9)^\i,magenta]{goc}--(B\j)node[below,scale=(0.9)^\j]{$A_{\b}$}pic[yscale=-1,rotate around ={-90:(B\j)},scale=(0.9)^\i,red]{goc};
+			}
+		\end{tikzpicture}
+	};
+
+	%%Dãy thông tin phía dưới
+	\path (current page.north east) coordinate (D)
+	(current page.south west) coordinate (B);
+	\foreach[count=\i] \t in {{Tài liệu cập nhật thường xuyên},{Phù hợp nhiều mục tiêu},{Ứng dụng thực tế}}{
+			\path ($ (B)+(10.975,6.975) +({-0.3*\i},{-.9*\i}) $) node[anchor=west,font=\bfseries\sffamily\Large\color{gray!75}]{\textcolor{gray!50}{\rhombusdot}\, \t};
+			\path ($ (B)+(11,7) +({-0.3*\i},{-.9*\i}) $) node[anchor=west,font=\bfseries\sffamily\Large]{\textcolor{xanh}{\rhombusdot}\, \t};
+		}
+
+	\path ($ (CB) +(0,1.75)$) node[font=\bfseries\sffamily\Large\color{xanh!80!black}]{GV.VŨ NGỌC PHÁT \textendash\ 0962940819};
 \end{tikzpicture}
 
 \end{document}

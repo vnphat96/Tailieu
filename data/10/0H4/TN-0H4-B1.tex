@@ -1,5 +1,6 @@
 \subsection{BÀI TẬP TỰ LUYỆN}
-\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}\\
+\ind{PHẦN I.} \inden{Câu trắc nghiệm nhiều phương án lựa chọn. Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
 \setcounter{ex}{0}
 \Opensolutionfile{ans}[ans/0H4-B1-1]
 
@@ -34,7 +35,7 @@
 	{Hai vectơ được gọi là bằng nhau nếu chúng cùng hướng}
 	{Hai vectơ được gọi là bằng nhau nếu chúng cùng độ dài}
 	\loigiai{
-		Theo khái niệm \lq\lq hai vectơ bằng nhau\rq\rq.\
+		Theo khái niệm \lq\lq hai vectơ bằng nhau\rq\rq.
 	}
 \end{ex}
 
@@ -58,14 +59,15 @@
 	{\True $\overrightarrow{CB}$ ngược hướng với $\overrightarrow{BA}$}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-				\tkzDefPoints{0/0/A,3/0/B, 5/0/C}
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,0) coordinate (A)
+				(3,0) coordinate (B)
+				(5,0) coordinate (C);
 				\draw[->] (C)--(B);
 				\draw[->] (B)--(A);
-				\tkzLabelPoints[below](A)
-				\tkzLabelPoints[below](B)
-				\tkzLabelPoints[below](C)
-				\tkzDrawPoints[size=3,fill=black](A,B,C)
+				\foreach \x/\g in {A/-90,B/-90,C/-90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
 		Dễ thấy $\overrightarrow{CB}$ cùng hướng với $\overrightarrow{BA}$.}
@@ -78,29 +80,29 @@
 		{$3$}
 		{$4$}
 		{\True $5$}}{
-		\begin{tikzpicture}[scale=1,font=
-			\footnotesize,line join=round,line cap=round, >=stealth]
-			\tkzDefPoints{0/0/A,4/0/B,5/1.5/C}
-			\tkzDefPointBy[translation = from B to A](C)  \tkzGetPoint{D}
-			\tkzInterLL(A,C)(B,D)    \tkzGetPoint{O}
-			\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-			\tkzDrawPoints[size=2](A,B,C,D,O)
-			\tkzLabelPoints[left](A,D)
-			\tkzLabelPoints[right](C,B)
-			\tkzLabelPoints[above](O)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+			\path
+			(0,0) coordinate (A)
+			(4,0) coordinate (B)
+			(5,1.5) coordinate (C)
+			($(C)+(A)-(B)$) coordinate (D)
+			($(A)!0.5!(C)$) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\foreach \x/\g in {A/180,D/180,B/0,C/0,O/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 		\immini{Các vectơ (khác $\overrightarrow{0}$, khác $\overrightarrow{AC}$) cùng phương với $\overrightarrow{AC}$ là: $$\overrightarrow{AO}, \overrightarrow{OA}, \overrightarrow{CO}, \overrightarrow{OC}, \overrightarrow{CA}.$$}
-		{\begin{tikzpicture}[scale=1,font=
-				\footnotesize,line join=round,line cap=round, >=stealth]
-				\tkzDefPoints{0/0/A,4/0/B,5/1.5/C}
-				\tkzDefPointBy[translation = from B to A](C)  \tkzGetPoint{D}
-				\tkzInterLL(A,C)(B,D)    \tkzGetPoint{O}
-				\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-				\tkzDrawPoints(A,B,C,D,O)
-				\tkzLabelPoints[left](A,D)
-				\tkzLabelPoints[right](C,B)
-				\tkzLabelPoints[above](O)
+		{\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+				\path
+				(0,0) coordinate (A)
+				(4,0) coordinate (B)
+				(5,1.5) coordinate (C)
+				($(C)+(A)-(B)$) coordinate (D)
+				($(A)!0.5!(C)$) coordinate (O);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+				\foreach \x/\g in {A/180,D/180,B/0,C/0,O/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	}
 \end{ex}
@@ -125,15 +127,16 @@
 	{$\left|\overrightarrow{AB}\right|=\left|\overrightarrow{BC}\right|$}
 	\loigiai{
 		\immini{Hai vectơ $\overrightarrow{AB}, \overrightarrow{BC}$ không cùng hướng nên chúng không bằng nhau.}
-		{\begin{tikzpicture}[scale=0.5, line join=round, line cap=round]
-				\tkzDefPoints{0/0/A,4/0/B, 2/3/C}
-				\tkzDrawSegments(C,A)
+		{\begin{tikzpicture}[scale=0.5, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,0) coordinate (A)
+				(4,0) coordinate (B)
+				(2,3) coordinate (C);
+				\draw (C)--(A);
 				\draw[->] (A)--(B);
 				\draw[->] (B)--(C);
-				\tkzLabelPoints[above](C)
-				\tkzLabelPoints[left](A)
-				\tkzLabelPoints[right](B)
-				\tkzDrawPoints[size=3,fill=black](A,B,C)
+				\foreach \x/\g in {A/180,B/0,C/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	}
 \end{ex}
@@ -147,26 +150,18 @@
 	{$\overrightarrow{IA}=\overrightarrow{BI}$}
 	\loigiai{
 		\immini{Do $I$ là tâm của hình chữ nhật $ABCD$ nên $I$ là trung điểm của $AC$.\\Vậy ta có $\overrightarrow{AI}=\overrightarrow{IC}$.}
-		{\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-<<<<<<< HEAD
-			\path (0,0) coordinate (A) (4,0) coordinate (B) (4,3) coordinate (C) (0,3) coordinate (D);
-			\coordinate (I) at ($(A)!0.5!(C)$);
-			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
-			\foreach \d/\g in {A/225,B/-45,C/45,D/135,I/0} \fill (\d) circle (1.5pt)node[shift=(\g:10pt)]{$\d$};
-=======
-				\tkzDefPoints{0/0/A,3/0/B}
-				\tkzDefGoldRectangle(A,B)
-				\tkzGetPoints{C}{D}
-				\tkzDrawPolygon(A,B,C,D)
-				\tkzDrawSegments(A,C B,D)
-				\tkzDefMidPoint(A,C)
-				\tkzGetPoint{I}
+		{\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+				\path
+				(0,0) coordinate (A)
+				(3,0) coordinate (B)
+				(3,2) coordinate (C)
+				(0,2) coordinate (D)
+				($(A)!0.5!(C)$) coordinate (I);
+				\draw (A)--(B)--(C)--(D)--cycle (B)--(D);
 				\draw[->] (A)--(I);
 				\draw[->] (I)--(C);
-				\tkzDrawPoints[fill=black,size=4](D,C,A,B,I)
-				\tkzLabelPoints[below](A,B,I)
-				\tkzLabelPoints[above](C,D)
->>>>>>> 62ddcadd4f283de1da1ca0482c14634818b57647
+				\foreach \x/\g in {A/-90,B/-90,I/-90,C/90,D/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	}
 \end{ex}
@@ -179,14 +174,15 @@
 	{Hình chữ nhật}
 	{Hình vuông}
 	\loigiai{
-		\immini{Do $\overrightarrow{AB}=\overrightarrow{DC}$ nên $ABCD$ là hình bình hành.\\Mặt khác $\left|\overrightarrow{AB}\right|=\left|\overrightarrow{AD}\right|$ nên $ABCD$ là hình thoi.}{\begin{tikzpicture}[scale=0.5, line join=round, line cap=round]
-				\tkzDefPoints{0/0/A,3/2/B,6/0/C,3/-2/D}
-				\tkzDrawSegments(A,B B,C C,D D,A)
-				\tkzLabelPoints[left](A)
-				\tkzLabelPoints[above](B)
-				\tkzLabelPoints[right](C)
-				\tkzLabelPoints[below](D)
-				\tkzDrawPoints[size=3,fill=black](A,B,C,D)
+		\immini{Do $\overrightarrow{AB}=\overrightarrow{DC}$ nên $ABCD$ là hình bình hành.\\Mặt khác $\left|\overrightarrow{AB}\right|=\left|\overrightarrow{AD}\right|$ nên $ABCD$ là hình thoi.}{\begin{tikzpicture}[scale=0.5, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,0) coordinate (A)
+				(3,2) coordinate (B)
+				(6,0) coordinate (C)
+				(3,-2) coordinate (D);
+				\draw (A)--(B)--(C)--(D)--cycle;
+				\foreach \x/\g in {A/180,B/90,C/0,D/-90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	}
 \end{ex}
@@ -214,16 +210,16 @@
 			Ta có $MN$ là đường trung bình của tam giác $ABC$ nên $MN\parallel BC$. Do đó hai vectơ $\overrightarrow{MN}$ và $\overrightarrow{BC}$ cùng phương.
 		}
 		{
-			\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round, line cap=round,>=stealth]
-				\tkzDefPoints{2/3/A,0/0/B,5/0/C}
-				\tkzDefMidPoint(A,B)\tkzGetPoint{M}
-				\tkzDefMidPoint(A,C)\tkzGetPoint{N}
-				\tkzDrawPoints[fill=black](A,B,C,N,M)
-				\tkzDrawSegments(M,N)
-				\tkzDrawPolygon(A,B,C)
-				\tkzLabelPoints[left](B,M)
-				\tkzLabelPoints[above](A)
-				\tkzLabelPoints[right](C,N)
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+				\path
+				(2,3) coordinate (A)
+				(0,0) coordinate (B)
+				(5,0) coordinate (C)
+				($(A)!0.5!(B)$) coordinate (M)
+				($(A)!0.5!(C)$) coordinate (N);
+				\draw (A)--(B)--(C)--cycle (M)--(N);
+				\foreach \x/\g in {A/90,B/180,M/180,C/0,N/0}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
@@ -237,15 +233,17 @@
 		{$\overrightarrow{OB}=\overrightarrow{OD}$}
 		{\True $\overrightarrow{AD}=\overrightarrow{BC}$}
 	}{\hspace{1cm}
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,4/0/B,5/2/C}
-			\tkzDefPointBy[translation=from B to C](A)\tkzGetPoint{D}
-			\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
-			\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-			\tkzDrawPoints[size=3,fill=black](A,B,C,D,O)
-			\tkzLabelPoints[below,font=\footnotesize](A, B, O)
-			\tkzLabelPoints[above,font=\footnotesize](C,D)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(4,0) coordinate (B)
+			(5,2) coordinate (C)
+			($(A)+(C)-(B)$) coordinate (D)
+			($(A)!0.5!(C)$) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\foreach \x/\g in {A/-90,B/-90,O/-90,C/90,D/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 \end{ex}
 
 \begin{ex}%[0H1B1-2]
@@ -257,13 +255,15 @@
 	{$\overrightarrow{AB}$ và $\overrightarrow{DC}$}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[>=stealth, line join = round, line  cap = round,scale=1]
-				\tkzDefPoints{2/2/A,0/0/B,4/0/C}
-				\tkzDefPointBy[translation=from B to C](A) \tkzGetPoint{D}
-				\tkzDrawSegments(A,B B,C C,D D,A)
-				\tkzDrawPoints[fill,size=2](A,B,C,D)
-				\tkzLabelPoints[below](B,C)
-				\tkzLabelPoints[above](A,D)
+			\begin{tikzpicture}[>=stealth, font=\footnotesize, line join=round, line cap=round, scale=1]
+				\path
+				(2,2) coordinate (A)
+				(0,0) coordinate (B)
+				(4,0) coordinate (C)
+				($(A)+(C)-(B)$) coordinate (D);
+				\draw (A)--(B)--(C)--(D)--cycle;
+				\foreach \x/\g in {B/-90,C/-90,A/90,D/90}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
 		Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ ngược hướng.
@@ -298,15 +298,17 @@
 		{ $\dfrac{3a}{2}$}
 		{ $\dfrac{5a}{2}$}
 	}{
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,3/0/B,3/3/C}
-			\coordinate (D) at ($(A)+(C)-(B)$);
-			\coordinate (M) at ($(C)!0.5!(D)$);
-			\tkzDrawSegments(A,B B,C C,D D,A A,M)
-			\tkzDrawPoints[size=3,fill=black](A,B,C,D,M)
-			\tkzLabelPoints[below](A,B)
-			\tkzLabelPoints[above](C,D,M)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(3,0) coordinate (B)
+			(3,3) coordinate (C)
+			($(A)+(C)-(B)$) coordinate (D)
+			($(C)!0.5!(D)$) coordinate (M);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(M);
+			\foreach \x/\g in {A/-90,B/-90,C/90,D/90,M/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 	Vì $ABCD$ là hình vuông cạnh $a$ và $M$ là trung điểm của $CD$ nên $DM = \dfrac{a}{2}$.\\
 	Xét tam giác $ADM$ vuông tại $D$, áp dụng định lý Pythagore ta có:
@@ -317,7 +319,8 @@
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}\\
+\ind{PHẦN II.} \inden{Câu trắc nghiệm đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
 \Opensolutionfile{ans}[ans/0H4-B1-2]
 
 \begin{ex}
@@ -425,10 +428,11 @@
 
 \Closesolutionfile{ans}
 
-\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}\\
+\ind{PHẦN III.} \inden{Câu trắc nghiệm trả lời ngắn.}
+
 \Opensolutionfile{ans}[ans/0H4-B1-3]
 \begin{ex}%[0H1B1-2]
-	Cho các vectơ như hình vẽ. Có bao nhiêu cặp vectơ cùng phương xuất hiện trong hình?\\
+	Cho các vectơ như hình vẽ. Có bao nhiêu cặp vectơ cùng phương xuất hiện trong hình?
 	\shortans[oly]{$8$}
 	\begin{center}
 		\begin{tikzpicture}[line width=1.2,>=stealth,scale=0.6]
@@ -457,11 +461,11 @@
 \end{ex}
 
 \begin{ex}
-	Cho hình vuông $ABCD$ có độ dài cạnh bằng $3$ cm. Tính độ dài  vectơ $\overrightarrow{AC}$. (kết quả làm tròn đến hai chữ số thập phân)\\
-	\shortans[oly]{$4,24$}
+	Cho hình vuông $ABCD$ có độ dài cạnh bằng $3$ cm. Tính độ dài vectơ $\overrightarrow{AC}$ (kết quả làm tròn đến hai chữ số thập phân).
+	\shortans[oly]{$4{,}24$}
 	\loigiai{
 		\immini{
-			$\left|\overrightarrow{AC}\right|=AC=\sqrt{AB^2+BC^2}=\sqrt{3^2+3^2}=3\sqrt{2} \approx 4,24$ cm.
+			$\left|\overrightarrow{AC}\right|=AC=\sqrt{AB^2+BC^2}=\sqrt{3^2+3^2}=3\sqrt{2} \approx 4{,}24$ cm.
 		}{
 			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round,>=stealth]
 				\draw (0,0) rectangle (2,2) (0,0)--(2,2);
@@ -474,7 +478,7 @@
 
 \begin{ex}%[0H5H1-5]
 	\immini{
-		Cho hình chữ nhật $ABCD$ có cạnh $AB=3$, $BC=4$. Độ dài của vectơ $\overrightarrow{DB}$ bằng bao nhiêu?\\
+		Cho hình chữ nhật $ABCD$ có cạnh $AB=3$, $BC=4$. Độ dài của vectơ $\overrightarrow{DB}$ bằng bao nhiêu?
 		\shortans[oly]{$5$}
 	}{
 		\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round, >=stealth]
@@ -494,8 +498,8 @@
 \end{ex}
 
 \begin{ex}%[0H1B1-3]
-	Cho tam giác $ABC$ đều cạnh bằng $1$, trọng tâm $G$. Độ dài vectơ $\overrightarrow{AG}$ bằng bao nhiêu? (kết quả làm tròn đến hai chữ số thập phân)\\
-	\shortans[oly]{$0,58$}
+	Cho tam giác $ABC$ đều cạnh bằng $1$, trọng tâm $G$. Độ dài vectơ $\overrightarrow{AG}$ bằng bao nhiêu? (kết quả làm tròn đến hai chữ số thập phân)
+	\shortans[oly]{$0{,}58$}
 	\loigiai{
 		\immini
 		{
@@ -503,26 +507,24 @@
 			Ta có $AG=\dfrac{2}{3}AI=\dfrac{2}{3} \cdot \dfrac{\sqrt{3}}{2}=\dfrac{\sqrt{3}}{3} \Rightarrow \left|\overrightarrow{AG}\right|=\dfrac{\sqrt{3}}{3}$.
 		}
 		{
-			\begin{tikzpicture}[>=stealth,line cap=round,line join=round,scale=.6,font=\footnotesize]
-				\tkzDefPoints{-2/-3/B,4/-3/C}
-				\tkzDefPointBy[rotation = center B angle 60](C)    \tkzGetPoint{A}
-				\coordinate (I) at ($(C)!0.5!(B)$);
-				\tkzCentroid(A,B,C)    \tkzGetPoint{G}
-				\tkzDrawPolygon(A,B,C)
-				\tkzDrawPoints[fill=black](A,B,C,I,G)
-				\tkzDrawSegments(G,I)
-				\draw[blue,->](A)--(G);
-				\tkzLabelPoints[left](G,B)
-				\tkzLabelPoints[above](A)
-				\tkzLabelPoints[below](I)
-				\tkzLabelPoints[right](C)
+			\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=.6, font=\footnotesize]
+				\path
+				(-2,-3) coordinate (B)
+				(4,-3) coordinate (C)
+				($(B)!1!60:(C)$) coordinate (A)
+				($(C)!0.5!(B)$) coordinate (I)
+				($(A)!2/3!(I)$) coordinate (G);
+				\draw (A)--(B)--(C)--cycle (G)--(I);
+				\draw[blue,->] (A)--(G);
+				\foreach \x/\g in {A/90,B/180,G/180,I/-90,C/0}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
 \end{ex}
 
 \begin{ex}%[0H5H1-5]
-	Cho tam giác $ABC$ đều có cạnh bằng $8$. Gọi $G$ là trọng tâm tam giác $ABC$ và $I$ là trung điểm của $AG$. Độ dài của vectơ $\overrightarrow{AI}$ (làm tròn kết quả đến hàng phần trăm) bằng bao nhiêu?\\
+	Cho tam giác $ABC$ đều có cạnh bằng $8$. Gọi $G$ là trọng tâm tam giác $ABC$ và $I$ là trung điểm của $AG$. Độ dài của vectơ $\overrightarrow{AI}$ (làm tròn kết quả đến hàng phần trăm) bằng bao nhiêu?
 	\shortans[oly]{$2{,}31$}
 	\loigiai{
 		\immini{

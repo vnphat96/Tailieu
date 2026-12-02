@@ -2,7 +2,7 @@
 \section{KHÁI NIỆM VECTƠ}
 \subsection{TÓM TẮT LÝ THUYẾT}
 \subsubsection{Khái niệm vectơ}
-Cho đoạn thẳng $AB$ . Nếu chọn điểm $A$  làm điểm đầu, điểm  $B$ làm điểm cuối thì đoạn thẳng $AB$  có hướng từ $A$  đến $B$ . Khi đó ta nói  $AB$ là một \indamm{đoạn thẳng có hướng}.
+Cho đoạn thẳng $AB$. Nếu chọn điểm $A$ làm điểm đầu, điểm $B$ làm điểm cuối thì đoạn thẳng $AB$ có hướng từ $A$ đến $B$. Khi đó ta nói $AB$ là một \indamm{đoạn thẳng có hướng}.
 \begin{itemize}
 	\item[\iconMT] \indam{ Định nghĩa: }
 	      \begin{itemize}
@@ -12,18 +12,18 @@ Cho đoạn thẳng $AB$ . Nếu chọn điểm $A$  làm điểm đầu, điể
 	\item[\iconMT]\indam{ Chú ý:}
 	      \immini{
 		      \begin{itemize}
-			      \item Nếu chỉ rõ điểm đầu là $A$ và điểm cuối là $B$, ta có "vectơ $AB$", kí hiệu $\vec{AB}$. Nếu không cần chỉ rõ điểm đầu và điểm cuối, ta dùng các chữ cái thường để kí hiệu. Ví dụ $\vec{a}, \vec{b}, \vec{x},...$
+			      \item Nếu chỉ rõ điểm đầu là $A$ và điểm cuối là $B$, ta có \lq\lq vectơ $AB$\rq\rq, kí hiệu $\vec{AB}$. Nếu không cần chỉ rõ điểm đầu và điểm cuối, ta dùng các chữ cái thường để kí hiệu. Ví dụ $\vec{a}, \vec{b}, \vec{x},...$
 			      \item  Độ dài $\vec{a}$, kí hiệu $|\vec{a}|$; Độ dài $\vec{AB}$, kí hiệu $|\vec{AB}|$ và hiển nhiên $|\vec{AB}|=AB$.
 		      \end{itemize}	}{
-		      \hspace{2cm}
-		      \begin{tikzpicture}[smooth,samples=300,scale=0.8,>=stealth,font=\footnotesize]
-			      \tkzDefPoints{0/0/A,3/1/B}
-			      \draw[->] (0,0)--(3,1);
+		      \begin{tikzpicture}[scale=0.8, >=stealth, font=\footnotesize, line join=round, line cap=round]
+			      \path
+			      (0,0) coordinate (A)
+			      (3,1) coordinate (B);
+			      \draw[->] (A)--(B);
 			      \draw[->] (1,-1)--(4,-1);
-			      \tkzDrawPoints[size=2,fill=black](A,B)
 			      \node[below] at (3,-1) {$\vec{x}$};
-			      \tkzLabelPoints[below](A)
-			      \tkzLabelPoints[below right](B)
+			      \foreach \x/\g in {A/-90,B/-45}
+			      \fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		      \end{tikzpicture}}
 \end{itemize}
 
@@ -92,7 +92,7 @@ Hai vectơ $\vec{a}$ và $\vec{b}$ được gọi là bằng nhau, kí hiệu $\
 \begin{vd}
 	\immini{
 		Cho ba điểm $A$, $B$, $C$ thẳng hàng, $B$ nằm giữa $A$ và $C$. Chỉ ra ba cặp vectơ khác $\overrightarrow{0}$ có điểm đầu và điểm cuối trong các điểm $A$, $B$, $C$ thoả mãn:
-		\begin{enumEX}[a)]{2}
+		\begin{enumEX}[a)]{1}
 			\item Cặp vectơ đó cùng hướng.
 			\item Cặp vectơ đó ngược hướng.
 		\end{enumEX}
@@ -128,18 +128,18 @@ Hai vectơ $\vec{a}$ và $\vec{b}$ được gọi là bằng nhau, kí hiệu $\
 		\begin{tasks}(1)
 			\task Tìm các vectơ bằng với $\vec{AM}$.
 			\task Tìm các vectơ bằng với $\vec{KN}$.
-		\end{tasks}}{\hspace{1cm}
-		\begin{tikzpicture}[scale=0.8, line join=round, line cap=round]
-			\tkzDefPoints{0/0/A,1/2/B,4/0/C}
-			\coordinate (M) at ($(A)!0.5!(B)$);
-			\coordinate (N) at ($(C)!0.5!(A)$);
-			\coordinate (K) at ($(B)!0.5!(C)$);
-			\tkzDrawSegments(A,B B,C C,A M,N N,K M,K)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,M,N,K)
-			\tkzLabelPoints[below, font=\footnotesize](A,N,C)
-			\tkzLabelPoints[above, font=\footnotesize](B)
-			\tkzLabelPoints[above left, font=\footnotesize](M)
-			\tkzLabelPoints[above right, font=\footnotesize](K)
+		\end{tasks}}{
+		\begin{tikzpicture}[scale=0.8, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(1,2) coordinate (B)
+			(4,0) coordinate (C)
+			($(A)!0.5!(B)$) coordinate (M)
+			($(C)!0.5!(A)$) coordinate (N)
+			($(B)!0.5!(C)$) coordinate (K);
+			\draw (A)--(B)--(C)--cycle (M)--(N)--(K)--cycle;
+			\foreach \x/\g in {A/-90,N/-90,C/-90,B/90,M/135,K/45}
+			\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}
 	}
 	\loigiai{
@@ -180,17 +180,17 @@ Hai vectơ $\vec{a}$ và $\vec{b}$ được gọi là bằng nhau, kí hiệu $\
 			\task Gọi $K$ là trung điểm của $BB'$. Chứng minh rằng $\vec{BK}=\vec{IG}$.
 		\end{tasks}
 	}{
-		\hspace{1cm}
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-			\tkzDefPoints{0/0/B,4/0/C, 1/2/A}
-			\coordinate (I) at ($(C)!0.5!(B)$);
-			\tkzCentroid(A,B,C)\tkzGetPoint{G}
-			\coordinate (B') at ($(A)+(B)-(G)$);
-			\tkzDrawSegments(A,B B,C C,A B',B A,I)
-			\tkzDrawPoints[size=2,fill=black](A,B,C,I,G,B')
-			\tkzLabelPoints[below,font=\footnotesize](B,C,I)
-			\tkzLabelPoints[above,font=\footnotesize](A,B')
-			\tkzLabelPoints[below left,font=\footnotesize](G)
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (B)
+			(4,0) coordinate (C)
+			(1,2) coordinate (A)
+			($(C)!0.5!(B)$) coordinate (I)
+			($(A)!2/3!(I)$) coordinate (G)
+			($(A)+(B)-(G)$) coordinate (B');
+			\draw (A)--(B)--(C)--cycle (B')--(B) (A)--(I);
+			\foreach \x/\g in {B/-90,C/-90,I/-90,A/90,B'/90,G/-135}
+			\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	\loigiai{
 		\begin{enumerate}[a)]
@@ -212,7 +212,7 @@ Hai vectơ $\vec{a}$ và $\vec{b}$ được gọi là bằng nhau, kí hiệu $\
 			\task Tính độ dài của các vectơ $\vec{AB}$, $\vec{AC}$, $\vec{AO}$.
 			\task Gọi $I$ là trung điểm của $BC$. Tính độ dài vectơ $\vec{AI}$.
 		\end{tasks}
-	}{\hspace{1cm}
+	}{
 		\begin{tikzpicture}[smooth,font=\footnotesize,scale=1]
 			\path
 			(0,0) coordinate (A)

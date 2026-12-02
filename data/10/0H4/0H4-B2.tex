@@ -16,14 +16,16 @@
 		\item [$\bullet$] Các vectơ đối nhau: $\overrightarrow{AB}$ đối $\overrightarrow{CD}$; $\overrightarrow{BC}$ đối $\overrightarrow{DA}$; $\overrightarrow{OA}$ đối $\overrightarrow{OC}$; $\overrightarrow{OB}$ đối $\overrightarrow{OD}$;...
 	\end{itemize}
 }{
-\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-	\tkzDefPoints{0/0/A,4/0/B,5/2/C}
-	\tkzDefPointBy[translation=from B to C](A)\tkzGetPoint{D}
-	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
-	\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-	\tkzDrawPoints[size=2,fill=black](A,B,C,D,O)
-	\tkzLabelPoints[below,font=\footnotesize](A, B, O)
-	\tkzLabelPoints[above,font=\footnotesize](C,D)
+\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+	\path
+	(0,0) coordinate (A)
+	(4,0) coordinate (B)
+	(5,2) coordinate (C)
+	($(A)+(C)-(B)$) coordinate (D)
+	($(A)!0.5!(C)$) coordinate (O);
+	\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+	\foreach \x/\g in {A/-90,B/-90,O/-90,C/90,D/90}
+		\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 	\node[below] at (2,-0.5) {Hình 1};
 \end{tikzpicture}}
 \subsubsection{Phép toán cộng hai vectơ}
@@ -35,7 +37,7 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 	\immini{Với ba điểm $A,B,C$ bất kì, ta luôn có
 		\fbox{$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$}
 		\begin{itemize}
-			\item [$\bullet$] Dấu hiệu nhận biết là "điểm liên tiếp nhau".
+			\item [$\bullet$] Dấu hiệu nhận biết là \lq\lq điểm liên tiếp nhau\rq\rq.
 			\item [$\bullet$] Các hệ thức tương tự
 			\begin{listEX}[2]
 				\item [] $\overrightarrow{BA}+\overrightarrow{AC}=\overrightarrow{BC}$
@@ -44,12 +46,14 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\end{itemize}
 		
 	}{
-	\begin{tikzpicture}[scale=0.6, line join=round, line cap=round]
-	\tkzDefPoints{0/0/A,5/0/C,2/2/B}
-	\tkzDrawSegments(A,B B,C C,A)
-	\tkzDrawPoints[size=2,fill=black](A,B,C)
-	\tkzLabelPoints[above](B)
-	\tkzLabelPoints[below](A,C)
+	\begin{tikzpicture}[scale=0.6, font=\footnotesize, line join=round, line cap=round]
+		\path
+		(0,0) coordinate (A)
+		(5,0) coordinate (C)
+		(2,2) coordinate (B);
+		\draw (A)--(B)--(C)--cycle;
+		\foreach \x/\g in {A/-90,C/-90,B/90}
+			\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 	\end{tikzpicture}}
 \end{boxkn}
 	\item [\iconMT] \indam{Quy tắc hình bình hành:}
@@ -57,7 +61,7 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 	\immini{Xét hình bình hành $ABCD$, ta luôn có
 		\fbox{$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$}
 		\begin{itemize}
-			\item [$\bullet$] Dấu hiệu nhận biết là "cùng gốc".
+			\item [$\bullet$] Dấu hiệu nhận biết là \lq\lq cùng gốc\rq\rq.
 			\item [$\bullet$] Các hệ thức tương tự
 			\begin{listEX}[2]
 				\item [] $\overrightarrow{BA}+\overrightarrow{BC}=\overrightarrow{BD}$
@@ -66,12 +70,15 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\end{itemize}
 		
 	}{
-		\begin{tikzpicture}[scale=0.6, line join=round, line cap=round]
-		\tkzDefPoints{0/0/A,1/2/B,5/2/C,4/0/D}
-		\tkzDrawSegments(A,B B,C C,D D,A)
-		\tkzDrawPoints[size=2,fill=black](A,B,C,D)
-		\tkzLabelPoints[below](A,D)
-		\tkzLabelPoints[above](B,C)
+		\begin{tikzpicture}[scale=0.6, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(1,2) coordinate (B)
+			(5,2) coordinate (C)
+			(4,0) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\foreach \x/\g in {A/-90,D/-90,B/90,C/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 		\end{tikzpicture}}
 	\end{boxkn}
 	\item [\iconMT] \indam{Quy tắc cộng vectơ đối:}
@@ -113,34 +120,33 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\item [$\bullet$] Nếu $M$ là trung điểm của đoạn $AB$ thì $\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{0}$.
 		\item [$\bullet$] Tương tự $\overrightarrow{AM}+\overrightarrow{BM}=\overrightarrow{0}$.
 	\end{itemize} }{
-	\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-		\tikzset{label style/.style={font=\footnotesize}}
-		\tkzDefPoints{0/0/A,4/0/B}
-		\coordinate (M) at ($(A)!0.5!(B)$);
-		\tkzDrawPoints[size=2,fill=black](A,B,M)
-		\tkzDrawSegments(A,B)
-		\tkzLabelPoints[above](A,B,M)	
-\end{tikzpicture}}
+	\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+		\path
+		(0,0) coordinate (A)
+		(4,0) coordinate (B)
+		($(A)!0.5!(B)$) coordinate (M);
+		\draw (A)--(B);
+		\foreach \x/\g in {A/90,B/90,M/90}
+			\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+	\end{tikzpicture}}
 	\item [\iconMT] \indam{Công thức trọng tâm:}
 \immini{\begin{itemize}
 		\item [$\bullet$] Nếu $G$ là trọng tâm của tam giác $ABC$ thì $$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}.$$
 		\item [$\bullet$] Tương tự $\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG}=\overrightarrow{0}$.
 	\end{itemize} }{
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-		\tikzset{label style/.style={font=\footnotesize}}
-		\tkzDefPoints{0/0/B,4/0/C,1/2/A}
-		\coordinate (I) at ($(C)!0.5!(B)$);
-		\coordinate (K) at ($(A)!0.5!(B)$);
-		\coordinate (M) at ($(C)!0.5!(A)$);
-		\tkzInterLL(A,I)(C,K)\tkzGetPoint{G}
-		\tkzDrawSegments(A,B B,C C,A A,I C,K B,M)
-		\tkzDrawPoints[size=2,fill=black](A,B,C,I,K,M,G)
-		\tkzLabelPoints[below](C, B,I)
-		\tkzLabelPoints[above](A)
-		\tkzLabelPoints[above right](M)
-		\tkzLabelPoints[above left](K)
-		\tkzLabelPoints[above right](G)
-\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (B)
+			(4,0) coordinate (C)
+			(1,2) coordinate (A)
+			($(C)!0.5!(B)$) coordinate (I)
+			($(A)!0.5!(B)$) coordinate (K)
+			($(C)!0.5!(A)$) coordinate (M)
+			($(A)!2/3!(I)$) coordinate (G);
+			\draw (A)--(B)--(C)--cycle (A)--(I) (C)--(K) (B)--(M);
+			\foreach \x/\g in {B/-90,C/-90,I/-90,A/90,M/45,K/135,G/45}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 \end{itemize}
 \subsection{RÈN LUYỆN KĨ NĂNG GIẢI TOÁN}
 \begin{dang}{Thực hiện phép toán cộng, trừ hai vectơ}
@@ -149,7 +155,7 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\item [\iconMT] Nếu hai vectơ được sắp xếp chưa thỏa mãn quy tắc (điểm chưa liên tiếp, chưa cùng gốc), thì ta tiến hành dời;
 		\begin{itemize}
 			\item Đề không cho hình vẽ (điểm bất kì), ta dùng quy tắc 3 điểm để chèn điểm vào.
-			\item Đề cho hình vẽ (tam giác, hình bình hành,...), ta dùng vectơ bằng nhau, thay vec tơ này bởi vec tơ khác bằng với nó sao cho có thể ghép được "quy tắc cộng" với các vectơ còn lại.
+			\item Đề cho hình vẽ (tam giác, hình bình hành,...), ta dùng vectơ bằng nhau, thay vec tơ này bởi vec tơ khác bằng với nó sao cho có thể ghép được \lq\lq quy tắc cộng\rq\rq{} với các vectơ còn lại.
 		\end{itemize}
 	\end{itemize}
 \end{dang}
@@ -160,18 +166,18 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\task Tìm các vectơ đối của $\overrightarrow{MN}$.
 		\task  Xác định các vectơ $\overrightarrow{AM}+\overrightarrow{MN}$;\quad $\overrightarrow{AM}+\overrightarrow{NK}$;\quad $\overrightarrow{AM}+\overrightarrow{KN}$;\quad $\overrightarrow{AM}-\overrightarrow{AN}$; \quad $\overrightarrow{MN}-\overrightarrow{NC}$;\quad $\overrightarrow{BK}-\overrightarrow{CK}$.
 	\end{tasks}}{
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-	\tkzDefPoints{0/0/A,1/2/B,4/0/C}
-	\coordinate (M) at ($(A)!0.5!(B)$);
-	\coordinate (N) at ($(C)!0.5!(A)$);
-	\coordinate (K) at ($(B)!0.5!(C)$);
-	\tkzDrawSegments(A,B B,C C,A)
-	\tkzDrawPoints[size=2,fill=black](A,B,C,M,N,K)
-	\tkzLabelPoints[below, font=\footnotesize](A,N,C)
-	\tkzLabelPoints[above, font=\footnotesize](B)
-	\tkzLabelPoints[above left, font=\footnotesize](M)
-	\tkzLabelPoints[above right, font=\footnotesize](K)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(1,2) coordinate (B)
+			(4,0) coordinate (C)
+			($(A)!0.5!(B)$) coordinate (M)
+			($(C)!0.5!(A)$) coordinate (N)
+			($(B)!0.5!(C)$) coordinate (K);
+			\draw (A)--(B)--(C)--cycle;
+			\foreach \x/\g in {A/-90,N/-90,C/-90,B/90,M/135,K/45}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 		\loigiai{
 		Vì $M, N, K$ lần lượt là trung điểm của $AB, AC, BC$ nên $MN, NK, MK$ là các đường trung bình của tam giác $ABC$.
 		\begin{itemize}
@@ -199,17 +205,20 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 	\immini{Cho hình bình hành $ABCD$ tâm $O$. 
 		\begin{tasks}(1)
 			\task Tìm  vectơ bằng với $\overrightarrow{OC}$.
-			\task Xác định các vectơ $\overrightarrow{OA}+\overrightarrow{OC}$;\quad $\overrightarrow{OB}+\overrightarrow{OD}$;\quad $\overrightarrow{AB}+\overrightarrow{CD}$;\quad $\overrightarrow{AD}-\overrightarrow{BC}$;\quad $\overrightarrow{OA}+\overrightarrow{DC}$ .
+			\task Xác định các vectơ $\overrightarrow{OA}+\overrightarrow{OC}$;\quad $\overrightarrow{OB}+\overrightarrow{OD}$;\quad $\overrightarrow{AB}+\overrightarrow{CD}$;\quad $\overrightarrow{AD}-\overrightarrow{BC}$;\quad $\overrightarrow{OA}+\overrightarrow{DC}$.
 		\end{tasks}
 }{
-		\begin{tikzpicture}[scale=1, line join=round, line cap=round]
-	\tkzDefPoints{0/0/A,1/2/B,5/2/C,4/0/D}
-	\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
-	\tkzDrawSegments(A,B B,C C,D D,A A,C B,D)
-	\tkzDrawPoints[size=2,fill=black](A,B,C,D,O)
-	\tkzLabelPoints[below, font=\footnotesize](A,D)
-	\tkzLabelPoints[above, font=\footnotesize](B,C,O)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(1,2) coordinate (B)
+			(5,2) coordinate (C)
+			(4,0) coordinate (D)
+			($(A)!0.5!(C)$) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\foreach \x/\g in {A/-90,D/-90,B/90,C/90,O/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 	Vì $ABCD$ là hình bình hành tâm $O$ nên $O$ là trung điểm của $AC$ và $BD$. Đồng thời các cặp cạnh đối song song và bằng nhau.
 	\begin{enumerate}
@@ -236,15 +245,18 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 		\item [] $\overrightarrow{MB}+\overrightarrow{NC}$.
 	\end{listEX}    
 }{
-		\begin{tikzpicture}[scale=0.9, line join=round, line cap=round]
-	\tkzDefPoints{0/0/A,1/2/B,5/2/C,4/0/D}
-	\coordinate (M) at ($(C)!0.5!(B)$);
-	\coordinate (N) at ($(A)!0.5!(D)$);
-	\tkzDrawSegments(A,B B,C C,D D,A M,N)
-	\tkzDrawPoints[size=2,fill=black](A,B,C,D,M,N)
-	\tkzLabelPoints[below, font=\footnotesize](A,D,N)
-	\tkzLabelPoints[above, font=\footnotesize](B,C,M)
-	\end{tikzpicture}}
+		\begin{tikzpicture}[scale=0.9, font=\footnotesize, line join=round, line cap=round]
+			\path
+			(0,0) coordinate (A)
+			(1,2) coordinate (B)
+			(5,2) coordinate (C)
+			(4,0) coordinate (D)
+			($(C)!0.5!(B)$) coordinate (M)
+			($(A)!0.5!(D)$) coordinate (N);
+			\draw (A)--(B)--(C)--(D)--cycle (M)--(N);
+			\foreach \x/\g in {A/-90,D/-90,N/-90,B/90,C/90,M/90}
+				\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
+		\end{tikzpicture}}
 	\loigiai{
 	\begin{itemize}
 		\item $\overrightarrow{DA} + \overrightarrow{DC} = \overrightarrow{DB}$ (áp dụng quy tắc hình bình hành cho hình bình hành $ABCD$).
@@ -391,7 +403,7 @@ Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép to�
 \end{vd} \dongcham{10}
 
 \begin{vd}
-	Cho hình bình hành $ABCD$ tâm $O$; $M$ là một điểm bất kì trong mặt phẳng . Chứng minh
+	Cho hình bình hành $ABCD$ tâm $O$; $M$ là một điểm bất kì trong mặt phẳng. Chứng minh
 	\begin{tasks}(2)
 		\task $\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=\overrightarrow{0}$;
 		\task $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$;
@@ -519,7 +531,7 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 	\begin{enumerate}
 		\item[a)] Theo quy tắc phép trừ vectơ, ta có:
 		$$ \overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB} $$
-		Do $ABCD$ là hình chữ nhật nên $CB = BC = 3$.
+		Do $ABCD$ là hình chữ nhật nên $CB = BC = 3$.\\
 		Vậy $|\overrightarrow{AB} - \overrightarrow{AC}| = |\overrightarrow{CB}| = CB = 3$.
 		
 		\item[b)] Theo quy tắc hình bình hành (áp dụng cho hình chữ nhật $ABCD$), ta có:
@@ -674,7 +686,7 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 	$$\big|\vec{T}\big|=OC=OA \cdot \sin 30^\circ=11074\, \mathrm{N}$$
 	Suy ra, muốn kéo được pháo lên dốc thì lực $\vec{F}$ phải có độ lớn
 	$$\big|\vec{F}\big|>\big|\vec{T}\big|=11074\, \mathrm{N}$$
-	Do $\dfrac{11074}{100}=110,74$ nên nếu lực kéo mỗi người là 100 N thì ta cần tối thiểu 111 người.}{
+	Do $\dfrac{11074}{100}=110{,}74$ nên nếu lực kéo mỗi người là 100 N thì ta cần tối thiểu 111 người.}{
 	
 	\begin{tikzpicture}[smooth,font=\footnotesize,scale=0.8,>= Latex]
 		\path
@@ -733,18 +745,19 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 	\end{listEX}
 	\loigiai{
 		\begin{center}
-			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round,fill=black, >=stealth]
-				\coordinate (A) at (0,0);
-				\coordinate (B) at (-2,-2);
-				\coordinate (D) at (4,0);
-				\coordinate (C) at (2,-2);
-				\coordinate (O) at (1,-1);
-				\tkzLabelPoints[below](B,C,O)
-				\tkzLabelPoints[above](A,D)
-				\tkzDrawSegments(A,B B,C C,D D,A B,D A,C)
+			\begin{tikzpicture}[scale=1, font=\footnotesize, line join=round, line cap=round, >=stealth]
+				\path
+				(0,0) coordinate (A)
+				(-2,-2) coordinate (B)
+				(4,0) coordinate (D)
+				(2,-2) coordinate (C)
+				(1,-1) coordinate (O);
+				\draw (A)--(B)--(C)--(D)--cycle (B)--(D) (A)--(C);
+				\foreach \x/\g in {B/-90,C/-90,O/-90,A/90,D/90}
+					\fill (\x) circle (1.2pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		\end{center}
-		\begin{listEX}[1]
+		\begin{enumerate}
 			\item Ta có $\overrightarrow{ DO}+\overrightarrow{AO}=\overrightarrow{DO}+\overrightarrow{OC}=\overrightarrow{DC}=\overrightarrow{AB}$.
 			\item Ta có $\overrightarrow{CO}+\overrightarrow{BO}=\overrightarrow{OA}+\overrightarrow{BO}=\overrightarrow{BA}$.
 			\item $\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{AB}+\overrightarrow{CB}=\overrightarrow{AB}+\overrightarrow{DA}=\overrightarrow{DB}$.
@@ -754,7 +767,7 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 			$\overrightarrow{MB}+\overrightarrow{MD}=\overrightarrow{MO}+\overrightarrow{OB}+\overrightarrow{MO}+\overrightarrow{OD}=2\overrightarrow{MO}+\left(\overrightarrow{OB}+\overrightarrow{OD}\right) =2\overrightarrow{MO}\quad (2)$.vì $O$ là trung  điểm $BD$ nên $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}$.\\
 			Từ $(1)$ và $(2)$ suy ra $\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}=2\overrightarrow{MO}$.
 			\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\left(\overrightarrow{OA}+\overrightarrow{OC}\right) +\left(\overrightarrow{OB}+\overrightarrow{OD}\right)=\overrightarrow{0}$ vì $O$ là trung  điểm $AC$ và $BD$ nên $\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{0}$, $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}$.
-		\end{listEX}
+		\end{enumerate}
 	}
 \end{bt} \cham{30}
 
@@ -786,18 +799,20 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 			\end{eqnarray*}
 		}
 		{
-			\begin{tikzpicture}[scale=0.7]
-				\tkzDefPoints{0/0/B, 6/0/C, 1.5/0/E, 4.5/0/F, 4/3/A}
-				\tkzDefMidPoint(B,C)\tkzGetPoint{M}
-				\tkzDefMidPoint(A,C)\tkzGetPoint{N}
-				\tkzDefMidPoint(A,F)\tkzGetPoint{P}
-				\tkzCentroid(A,B,C)\tkzGetPoint{G}
-				\tkzDrawPoints[fill=black](A,B,C,E,F,G)
-				\tkzDrawPolygon(A,B,C)
-				\tkzDrawSegments(A,E A,F A,M B,N E,P)
-				\tkzLabelPoints[above](A)
-				\tkzLabelPoints[below](B,C,E,F)
-				\tkzLabelPoints[below right](G)
+			\begin{tikzpicture}[scale=0.7, font=\footnotesize, line join=round, line cap=round]
+				\path
+				(0,0) coordinate (B)
+				(6,0) coordinate (C)
+				(1.5,0) coordinate (E)
+				(4.5,0) coordinate (F)
+				(4,3) coordinate (A)
+				($(B)!0.5!(C)$) coordinate (M)
+				($(A)!0.5!(C)$) coordinate (N)
+				($(A)!0.5!(F)$) coordinate (P)
+				($(A)!2/3!(M)$) coordinate (G);
+				\draw (A)--(B)--(C)--cycle (A)--(E) (A)--(F) (A)--(M) (B)--(N) (E)--(P);
+				\foreach \x/\g in {A/90,B/-90,C/-90,E/-90,F/-90,G/-45}
+					\fill (\x) circle (1.5pt) +(\g:3mm) node {$\x$};
 			\end{tikzpicture}
 		}
 	}
@@ -809,24 +824,23 @@ Cho hình chữ nhật $ABCD$ có $AB = 4$, $BC = 3$. Gọi $I$ là trung điể
 		\immini{Trên đường thẳng $BN$, lấy điểm $E$ sao cho $\vec{NE}=\vec{CM}$.\\
 			Vì $G$ là trọng tâm tam giác $ABC$ nên ta có $$\vec{GA}+\vec{GB}+\vec{GC}=\vec{0} \Leftrightarrow \vec{GB}+\vec{GC}=-\vec{GA}.$$
 			Suy ra, $|\vec{GB}+\vec{GC}|=|\vec{GA}|=\dfrac{2}{3}AM=4.$}
-		{\begin{tikzpicture}
-				\tkzInit[ymin=-1,ymax=5,xmin=-1,xmax=5]
-				\tkzClip
-				\tkzSetUpPoint[color=black,fill=white,size=6]
-				\tkzDefPoints{0/0/A,0/4/B,3/0/C}
-				\tkzCentroid(A,B,C)\tkzGetPoint{G}
+		{\begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round,
+				mark ||/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw (-1.2pt,-2.5pt)--(-1.2pt,2.5pt) (1.2pt,-2.5pt)--(1.2pt,2.5pt);}}}]
+				\clip (-1,-1) rectangle (5,5);
+				\path
+				(0,0) coordinate (A)
+				(0,4) coordinate (B)
+				(3,0) coordinate (C)
+				($(B)!0.5!(C)$) coordinate (M)
+				($(A)!2/3!(M)$) coordinate (G);
+				\draw (A)--(B)--(C)--cycle (G)--(M);
+				\draw[mark ||] (M)--(B);
+				\draw[mark ||] (M)--(C);
 				\draw[->, thick] (G)--(A) (G)--(B) (G)--(C);
-				\tkzDefMidPoint(B,C)
-				\tkzGetPoint{M}
-				\tkzMarkRightAngles[size=0.2](B,A,C)
-				\tkzMarkSegments[mark=||](M,B M,C)
-				\tkzDrawSegments(A,B B,C C,A G,M)
-				\tkzDrawPoints(A,B,C,G,M)
-				\tkzLabelPoints[left](A,B)
-				\tkzLabelPoints[right](C,G,M)
-				%\tkzLabelPoints[above]()
-				%\tkzLabelPoints[below]()
-	\end{tikzpicture}}}
+				\pic[draw, angle radius=2mm] {right angle=B--A--C};
+				\foreach \x/\g in {A/180,B/180,C/0,G/0,M/0}
+					\draw[fill=white] (\x) circle (2pt) +(\g:3.5mm) node {$\x$};
+		\end{tikzpicture}}}
 \end{bt} \cham{9}
 
 
