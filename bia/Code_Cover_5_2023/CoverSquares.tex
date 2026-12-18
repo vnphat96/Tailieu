@@ -97,28 +97,50 @@
 		\shade[inner color=xanh,outer color=xanh!75!white,preaction={transform canvas={shift={(0.05,-0.05)}},fill=gray!35}]
 		(TD1)--(TD2)--(VL0)--(VL1)--(VL2)--(NL)--(NN)--(VN3)--(VN2)--(VN1)--(VN0)--cycle;
 
-		%%Ly nước, có thể thay thế hình vào đây, lưu ý tên các biến.
+		%%Hình đại diện Chương VIII: Đại số tổ hợp (Tam giác Pascal & Công thức tổ hợp)
 		\path (0.25,0) node{
-			\begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round, >=stealth,teal,scale=0.7]
-				\def\xx{8}
-				\def\yy{4}
-				\pgfmathsetmacro{\gg}{90+atan(\yy/\xx)}
-				\pgfmathsetmacro{\k}{(\xx)^2/((\xx)^2+(\yy)^2)}
-				\tikzset{goc/.pic={
-							\draw(0,0)--(0.25,0)--++(90:0.25)--++(180:0.25)--cycle;
-						}}
-				\draw(0,0) node[left]{$A$}--(0,\yy)node[left]{$B$}--(\xx,0)node[below]{$C$}--cycle;
-				\foreach \i in {1,...,15}{
-						\pgfmathsetmacro{\l}{\xx-(\k)^\i*\xx}
-						\draw (\l,{(\k)^\i*\yy})coordinate(A\i)--(\l,0)coordinate(B\i);
+			\begin{tikzpicture}[overlay=false,remember picture=false,scale=0.95]
+				% Tiêu đề nhị thức Newton phía trên đỉnh
+				\node[font=\bfseries\large,text=xanh] at (0,3.25) {$(a+b)^n$};
+
+				% Các cạnh nối giữa các tầng tam giác Pascal (tầng 0 đến 5)
+				\foreach \r in {0,...,4}{
+					\foreach \k in {0,...,\r}{
+						\pgfmathsetmacro{\xa}{(\k - 0.5*\r)*1.05}
+						\pgfmathsetmacro{\ya}{2.3 - 0.85*\r}
+						\pgfmathsetmacro{\xb}{(\k - 0.5*(\r+1))*1.05}
+						\pgfmathsetmacro{\xc}{(\k + 1 - 0.5*(\r+1))*1.05}
+						\pgfmathsetmacro{\yb}{2.3 - 0.85*(\r+1)}
+						\draw[xanh!35,line width=1.1pt] (\xa,\ya) -- (\xb,\yb);
+						\draw[xanh!35,line width=1.1pt] (\xa,\ya) -- (\xc,\yb);
 					}
-				\draw[blue](A1)node[above,scale=(0.9)]{$A_{1}$}pic[yscale=-1,rotate around ={\gg:(A1)},scale=(0.9)^1,magenta]{goc}--(0,0)node[below]{}pic[yscale=-1,rotate around ={-90:(0,0)},scale=(0.9),red]{goc};
-				\foreach \i in {2,...,15}{
-				\pgfmathsetmacro{\a}{int(2*\i-1)}
-				\pgfmathsetmacro{\b}{int(2*\i-2)}
-				\pgfmathsetmacro{\j}{int(\i-1)}
-				\draw[blue](A\i)node[above,scale=(0.9)^\i]{$A_{\a}$}pic[yscale=-1,rotate around ={\gg:(A\i)},scale=(0.9)^\i,magenta]{goc}--(B\j)node[below,scale=(0.9)^\j]{$A_{\b}$}pic[yscale=-1,rotate around ={-90:(B\j)},scale=(0.9)^\i,red]{goc};
 				}
+
+				% Nhấn mạnh quy tắc Pascal: 4 + 6 = 10 (tầng 4 -> tầng 5)
+				\draw[do,line width=1.8pt] (-1.05,-1.1) -- (-0.525,-1.95);
+				\draw[do,line width=1.8pt] (0,-1.1) -- (-0.525,-1.95);
+
+				% Các nút số trong tam giác Pascal (tầng 0 đến 5)
+				\foreach \val [count=\idx from 0] in {1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 0.0)*1.05},{2.3}) {\val};}
+				\foreach \val [count=\idx from 0] in {1,1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 0.5)*1.05},{1.45}) {\val};}
+				\foreach \val [count=\idx from 0] in {1,2,1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 1.0)*1.05},{0.6}) {\val};}
+				\foreach \val [count=\idx from 0] in {1,3,3,1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 1.5)*1.05},{-0.25}) {\val};}
+				\foreach \val [count=\idx from 0] in {1,4,6,4,1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 2.0)*1.05},{-1.1}) {\val};}
+				\foreach \val [count=\idx from 0] in {1,5,10,10,5,1}{%
+					\node[circle,minimum size=0.68cm,inner sep=0pt,fill=white,draw=xanh,line width=1.1pt,font=\sffamily\bfseries\small,text=xanh] at ({(\idx - 2.5)*1.05},{-1.95}) {\val};}
+
+				% Tô nổi bật 3 nút minh họa hệ thức Pascal: C_4^1 + C_4^2 = C_5^2
+				\node[circle,minimum size=0.68cm,inner sep=0pt,fill=do!15,draw=do,line width=1.3pt,font=\sffamily\bfseries\small,text=do] at (-1.05,-1.1) {$4$};
+				\node[circle,minimum size=0.68cm,inner sep=0pt,fill=do!15,draw=do,line width=1.3pt,font=\sffamily\bfseries\small,text=do] at (0,-1.1) {$6$};
+				\node[circle,minimum size=0.72cm,inner sep=0pt,fill=do,draw=do,line width=1.3pt,font=\sffamily\bfseries\small,text=white] at (-0.525,-1.95) {$10$};
+
+				% Thanh tóm tắt 3 khái niệm cốt lõi phía dưới
+				\node[rounded corners=3pt,fill=do!12,draw=do,line width=0.8pt,inner sep=3.5pt,font=\bfseries\small,text=do] at (0,-2.95) {$\mathrm{C}_n^k+\mathrm{C}_n^{k+1}=\mathrm{C}_{n+1}^{k+1}$};
 			\end{tikzpicture}
 		};
 	\end{scope}
@@ -139,7 +161,7 @@
 	\end{pgfonlayer}
 
 	%%Tên tài liệu
-	\path ($ (C)+(-10,10) $) node (NA) [anchor=west,align = right,font=\fontsize{29pt}{0pt}\fontfamily{ugq}\bfseries\selectfont]{CHƯƠNG IV. VECTƠ};
+	\path ($ (C)+(-9.8,10.5) $) node (NA) [anchor=west,align = right,font=\fontsize{26pt}{30pt}\fontfamily{ugq}\bfseries\selectfont]{CHƯƠNG VIII.\\ĐẠI SỐ TỔ HỢP};
 
 	\path (NA.south east) node (NB) [anchor=north east,outer sep=5pt,inner sep=0pt,
 		font=\Huge\fontfamily{ugq}\bfseries\selectfont\color{xanh}]{LỚP 10};

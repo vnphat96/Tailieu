@@ -6,7 +6,7 @@
 \usepackage{yhmath} %\let\widering\relax %cần khi sd với font fouriernc
 \usepackage{venndiagram}
 \usepackage{enumerate}
-\usepackage{tikz} 
+\usepackage{tikz}
 \usepackage{tkz-euclide}
 %\usepackage{ex_tkz-euclide}
 %\usetkzobj{all}
@@ -55,15 +55,15 @@
 \def\topset{0.75} %kc giữa đáy header và vùng vb
 \def\botset{0.75} %kc giữa đỉnh footer và vùng vb
 %\usepackage{ifoddpage}
-\pgfmathsetmacro{\mepphai}{\phai+\leftnote} 
+\pgfmathsetmacro{\mepphai}{\phai+\leftnote}
 %\usepackage[top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\mepphai cm] {geometry}
 %%%%%%%%%%%%%
 %---------------------------------Các thông số trang tài liệu
-\pgfmathsetmacro{\so}{\leftnote - 0.5} 
+\pgfmathsetmacro{\so}{\leftnote - 0.5}
 \usepackage[top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\mepphai cm,
-marginparwidth=\so cm, marginparsep=5mm,
-%,headsep=6mm
-%,footskip=10mm
+	marginparwidth=\so cm, marginparsep=5mm,
+	%,headsep=6mm
+	%,footskip=10mm
 ] {geometry}
 %-------------------------------------
 \usepackage{marginnote}
@@ -71,7 +71,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 \renewcommand*{\marginfont}{\small}
 %--------------Gói trắc nghiệm EX-TEST
 % \usepackage[dethi]{ex_test}
-\usepackage[loigiai]{ex_test} 
+\usepackage[loigiai]{ex_test}
 % \usepackage[solcolor]{ex_test}
 %----Lời giải, Hiền thị tên EX; Dấu kết thúc
 \font\damEX=ugqb8v at 10pt
@@ -88,27 +88,27 @@ marginparwidth=\so cm, marginparsep=5mm,
 	\def\numlinedot{#1}
 	\par
 	\foreach \dotline in{1,...,\numlinedot}
-	{
-		\noindent
-		\fontsize{8}{16}\selectfont
-		\color{\maucham}\dotfill
-		\par
-	}
+		{
+			\noindent
+			\fontsize{8}{16}\selectfont
+			\color{\maucham}\dotfill
+			\par
+		}
 }
 % sd cho \dongcham
 \newcommand{\dotlineEXS}[1]{
 	\def\numlinedot{#1}
 	\foreach \dotline in{1,...,\numlinedot}
-	{
-		\noindent
-		\fontsize{8}{16}\selectfont
-		\color{\maucham}\dotfill
-		\par
-	}
+		{
+			\noindent
+			\fontsize{8}{16}\selectfont
+			\color{\maucham}\dotfill
+			\par
+		}
 }
 %---------- Khai báo viết tắt, in đáp án
 \newcommand{\hoac}[1]{ %hệ hoặc
-	\left[\begin{aligned}#1\end{aligned}\right.}
+\left[\begin{aligned}#1\end{aligned}\right.}
 \newcommand{\heva}[1]{ %hệ và
 	\left\{\begin{aligned}#1\end{aligned}\right.}
 %--In đáp án
@@ -134,136 +134,136 @@ marginparwidth=\so cm, marginparsep=5mm,
 %--------------------------
 %--------------------------
 \newcommand{\myfancyhead}{% trên và chấm trái
-		\boldmath
-\begin{tikzpicture}[remember picture,overlay,>=stealth]
+	\boldmath
+	\begin{tikzpicture}[remember picture,overlay,>=stealth]
 		\path ([yshift=-\tren cm+0.5*\topset cm]current page.north west) coordinate (AA)
-		++(\paperwidth,0)coordinate (BB); 
-\checkoddpage\ifoddpage %nếu trang lẻ
-		%-----đường kẻ
-		\draw[\maufoot, line width=2pt] 
-		([xshift=\trai cm]AA) --([xshift=-\phai cm]BB);
-		%-----bên phải
-		\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\phai cm,yshift=4pt]BB){
-			\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont 
-			{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
-		};
-		%-----bên trái
-		\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\trai cm,yshift=4pt]AA){
-			\fontfamily{qag}\fontsize{10pt}{10pt}\selectfont\bfseries\faEdit\, \tenchude
-		};
-		%----- Kẻ đứng
-		\draw[\maufoot] ([xshift=-\mepphai cm+2.5mm]BB)--([yshift=\duoi cm-0.75*\botset cm,xshift=-\mepphai cm+2.5mm]current page.south east);
-		%--		
-		\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DDD); 
-		\begin{scope}
-			\clip ([yshift=-\tren cm+0.5*\topset cm-1pt,xshift=-\phai cm]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm,xshift=-\mepphai cm+5mm]current page.south east);% cắt chấm
-			\node[inner sep =0pt,scale=1,anchor=north] at ([yshift=0cm,xshift=0pt]DDD) {
-				\parbox{\leftnote cm}{\centering
-					\def\maucham{\maufoot}\dotlineEX{60}
-				}
+		++(\paperwidth,0)coordinate (BB);
+		\checkoddpage\ifoddpage %nếu trang lẻ
+			%-----đường kẻ
+			\draw[\maufoot, line width=2pt]
+			([xshift=\trai cm]AA) --([xshift=-\phai cm]BB);
+			%-----bên phải
+			\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\phai cm,yshift=4pt]BB){
+				\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont
+				{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
 			};
-			%--note dưới
-			\node[inner sep =6pt, text=white,scale=1,anchor=north,fill=\maufoot] (noteduoi) at ([yshift=2.5mm]DDD) {
-				\parbox{\leftnote cm-5mm-12pt}{ \fontsize{11}{1}\fontfamily{qag}\selectfont\bfseries\centering
-					QUICK NOTE
-				}
+			%-----bên trái
+			\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\trai cm,yshift=4pt]AA){
+				\fontfamily{qag}\fontsize{10pt}{10pt}\selectfont\bfseries\faEdit\, \tenchude
 			};
-			\draw[\maufoot, line width=0.4pt] ([yshift=-2pt]noteduoi.south west)--([yshift=-2pt]noteduoi.south east);
-		\end{scope}
-\else %chẵn
-		%-----đường kẻ
-		\draw[\maufoot, line width=2pt] 
-		([xshift=\phai cm]AA) --([xshift=-\trai cm]BB);
-		%-----bên trái
-		\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\phai cm,yshift=4pt]AA){
-			\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont 
-			{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
-		};
-		%-----bên phải
-		\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\trai cm,yshift=4pt]BB){
-			\fontfamily{qag}\fontsize{10pt}{10pt}\selectfont\bfseries\faEdit\, \tenchude
-		};
-		%----- Kẻ đứng
-		\draw[\maufoot] ([xshift=\mepphai cm-2.5mm]AA)--([yshift=\duoi cm-0.75*\botset cm,xshift=\mepphai cm-2.5mm]current page.south west);
-		%--		
-		\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DDD); 
-		\begin{scope}
-			\clip ([yshift=-\tren cm+0.5*\topset cm-1pt,xshift=\phai cm]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm,xshift=\mepphai cm-5mm]current page.south west);% cắt chấm
-			\node[inner sep =0pt,scale=1,anchor=north] at ([yshift=0cm,xshift=0pt]DDD) {
-				\parbox{\leftnote cm}{\centering
-					\def\maucham{\maufoot}\dotlineEX{60}
-				}
+			%----- Kẻ đứng
+			\draw[\maufoot] ([xshift=-\mepphai cm+2.5mm]BB)--([yshift=\duoi cm-0.75*\botset cm,xshift=-\mepphai cm+2.5mm]current page.south east);
+			%--		
+			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DDD);
+			\begin{scope}
+				\clip ([yshift=-\tren cm+0.5*\topset cm-1pt,xshift=-\phai cm]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm,xshift=-\mepphai cm+5mm]current page.south east);% cắt chấm
+				\node[inner sep =0pt,scale=1,anchor=north] at ([yshift=0cm,xshift=0pt]DDD) {
+					\parbox{\leftnote cm}{\centering
+						\def\maucham{\maufoot}\dotlineEX{60}
+					}
+				};
+				%--note dưới
+				\node[inner sep =6pt, text=white,scale=1,anchor=north,fill=\maufoot] (noteduoi) at ([yshift=2.5mm]DDD) {
+					\parbox{\leftnote cm-5mm-12pt}{ \fontsize{11}{1}\fontfamily{qag}\selectfont\bfseries\centering
+						QUICK NOTE
+					}
+				};
+				\draw[\maufoot, line width=0.4pt] ([yshift=-2pt]noteduoi.south west)--([yshift=-2pt]noteduoi.south east);
+			\end{scope}
+		\else %chẵn
+			%-----đường kẻ
+			\draw[\maufoot, line width=2pt]
+			([xshift=\phai cm]AA) --([xshift=-\trai cm]BB);
+			%-----bên trái
+			\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\phai cm,yshift=4pt]AA){
+				\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont
+				{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
 			};
-			%--note dưới
-			\node[inner sep =6pt, text=white,scale=1,anchor=north,fill=\maufoot] (noteduoi) at ([yshift=2.5mm]DDD) {
-				\parbox{\leftnote cm-5mm-12pt}{ \fontsize{11}{1}\fontfamily{qag}\selectfont\bfseries\centering
-					QUICK NOTE
-				}
+			%-----bên phải
+			\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\trai cm,yshift=4pt]BB){
+				\fontfamily{qag}\fontsize{10pt}{10pt}\selectfont\bfseries\faEdit\, \tenchude
 			};
-			\draw[\maufoot, line width=0.4pt] ([yshift=-2pt]noteduoi.south west)--([yshift=-2pt]noteduoi.south east);
-		\end{scope}
-\fi
-\end{tikzpicture}%
+			%----- Kẻ đứng
+			\draw[\maufoot] ([xshift=\mepphai cm-2.5mm]AA)--([yshift=\duoi cm-0.75*\botset cm,xshift=\mepphai cm-2.5mm]current page.south west);
+			%--		
+			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DDD);
+			\begin{scope}
+				\clip ([yshift=-\tren cm+0.5*\topset cm-1pt,xshift=\phai cm]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm,xshift=\mepphai cm-5mm]current page.south west);% cắt chấm
+				\node[inner sep =0pt,scale=1,anchor=north] at ([yshift=0cm,xshift=0pt]DDD) {
+					\parbox{\leftnote cm}{\centering
+						\def\maucham{\maufoot}\dotlineEX{60}
+					}
+				};
+				%--note dưới
+				\node[inner sep =6pt, text=white,scale=1,anchor=north,fill=\maufoot] (noteduoi) at ([yshift=2.5mm]DDD) {
+					\parbox{\leftnote cm-5mm-12pt}{ \fontsize{11}{1}\fontfamily{qag}\selectfont\bfseries\centering
+						QUICK NOTE
+					}
+				};
+				\draw[\maufoot, line width=0.4pt] ([yshift=-2pt]noteduoi.south west)--([yshift=-2pt]noteduoi.south east);
+			\end{scope}
+		\fi
+	\end{tikzpicture}%
 }
 % trên mục lục
 \newcommand{\headmucluc}{%
 	\boldmath
-\begin{tikzpicture}[remember picture,overlay,>=stealth]
-	\path ([yshift=-\tren cm+0.5*\topset cm]current page.north west) coordinate (AA)
-	++(\paperwidth,0)coordinate (BB); 
-\checkoddpage\ifoddpage %nếu trang lẻ
-	%-----đường kẻ
-	\draw[\maufoot, line width=2pt] 
-	([xshift=\trai cm]AA) --([xshift=-\phai cm]BB);
-	%-----bên phải
-	\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\phai cm,yshift=4pt]BB){
-		\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont 
-		{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
-	};
-	%-----bên trái
-	\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\trai cm,yshift=4pt]AA){
-		\fontfamily{qag}\fontsize{12pt}{12pt}\selectfont\bfseries\faEdit\, \tenchude
-	};
-\else %chẵn
-	%-----đường kẻ
-	\draw[\maufoot, line width=2pt] 
-	([xshift=\phai cm]AA) --([xshift=-\trai cm]BB);
-	%-----bên trái
-	\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\phai cm,yshift=4pt]AA){
-		\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont 
-		{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
-	};
-	%-----bên phải
-	\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\trai cm,yshift=4pt]BB){
-		\fontfamily{qag}\fontsize{12pt}{12pt}\selectfont\bfseries\faEdit\, \tenchude
-	};
-\fi
-\end{tikzpicture}%
+	\begin{tikzpicture}[remember picture,overlay,>=stealth]
+		\path ([yshift=-\tren cm+0.5*\topset cm]current page.north west) coordinate (AA)
+		++(\paperwidth,0)coordinate (BB);
+		\checkoddpage\ifoddpage %nếu trang lẻ
+			%-----đường kẻ
+			\draw[\maufoot, line width=2pt]
+			([xshift=\trai cm]AA) --([xshift=-\phai cm]BB);
+			%-----bên phải
+			\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\phai cm,yshift=4pt]BB){
+				\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont
+				{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
+			};
+			%-----bên trái
+			\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\trai cm,yshift=4pt]AA){
+				\fontfamily{qag}\fontsize{12pt}{12pt}\selectfont\bfseries\faEdit\, \tenchude
+			};
+		\else %chẵn
+			%-----đường kẻ
+			\draw[\maufoot, line width=2pt]
+			([xshift=\phai cm]AA) --([xshift=-\trai cm]BB);
+			%-----bên trái
+			\node[text=\maufoot, anchor=south west,inner sep=0pt] at ([xshift=\phai cm,yshift=4pt]AA){
+				\fontfamily{qag}\fontsize{8.5pt}{12pt}\selectfont
+				{\color{\mauSO}\faMapMarker}\,\, \diachi\,\,{\color{\mauSO}\faMapMarker}
+			};
+			%-----bên phải
+			\node[text=\maufoot, anchor=south east,inner sep=0pt] at ([xshift=-\trai cm,yshift=4pt]BB){
+				\fontfamily{qag}\fontsize{12pt}{12pt}\selectfont\bfseries\faEdit\, \tenchude
+			};
+		\fi
+	\end{tikzpicture}%
 }
 %===========================
 \newcommand{\myfancyfoot}{% dưới
 	\begin{tikzpicture}[remember picture,overlay]
-	\path ([yshift=\duoi cm-0.75*\botset cm]current page.south west) coordinate (AA)
-	++(\paperwidth,0)coordinate (BB); 
-	\checkoddpage\ifoddpage %nếu trang lẻ
-		%---kẻ
-		\draw[\maufoot, line width=2pt] ([xshift=2*\trai cm+4pt]AA)--([xshift=-\phai cm+3pt]BB);
-		%-----bên trái
-		\fill[fill=\maufoot, rounded corners=2mm] ([xshift=2*\trai cm,yshift=0.25 cm]AA) rectangle +(-3*\trai cm,-0.5cm);
-		%-----trang
-		\node[anchor=west,text=white,inner sep=0pt,xshift=-0.75cm] at ([xshift=2*\trai cm]AA) {\fontfamily{put}\bfseries\thepage};
-		%-----tên tg
-		\node[anchor=west,text=\maufoot,inner sep=0pt,fill=white] at ([xshift=2*\trai cm]AA){\fontfamily{qag}\fontsize{9pt}{1pt}\selectfont\bfseries \,\,\, \href{https://www.facebook.com/vu.ngocphat.7/}{\tentacgia} \,\,\, };
-	\else %chẵn
-		%---kẻ
-		\draw[\maufoot, line width=2pt] ([xshift=-2*\trai cm+4pt]BB)--([xshift=\phai cm-3pt]AA);
-		%-----bên trái
-		\fill[fill=\maufoot, rounded corners=2mm] ([xshift=-2*\trai cm,yshift=0.25 cm]BB) rectangle +(3*\trai cm,-0.5cm);
-		%-----trang
-		\node[anchor=east,text=white,inner sep=0pt,xshift=0.75cm] at ([xshift=-2*\trai cm]BB) {\fontfamily{put}\bfseries\thepage};
-		%-----tên tg
-		\node[anchor=east,text=\maufoot,inner sep=0pt,fill=white] at ([xshift=-2*\trai cm]BB){\fontfamily{qag}\fontsize{9pt}{1pt}\selectfont\bfseries \,\,\, \href{https://www.facebook.com/vu.ngocphat.7/}{\tentacgia} \,\,\,};
-	\fi
+		\path ([yshift=\duoi cm-0.75*\botset cm]current page.south west) coordinate (AA)
+		++(\paperwidth,0)coordinate (BB);
+		\checkoddpage\ifoddpage %nếu trang lẻ
+			%---kẻ
+			\draw[\maufoot, line width=2pt] ([xshift=2*\trai cm+4pt]AA)--([xshift=-\phai cm+3pt]BB);
+			%-----bên trái
+			\fill[fill=\maufoot, rounded corners=2mm] ([xshift=2*\trai cm,yshift=0.25 cm]AA) rectangle +(-3*\trai cm,-0.5cm);
+			%-----trang
+			\node[anchor=west,text=white,inner sep=0pt,xshift=-0.75cm] at ([xshift=2*\trai cm]AA) {\fontfamily{put}\bfseries\thepage};
+			%-----tên tg
+			\node[anchor=west,text=\maufoot,inner sep=0pt,fill=white] at ([xshift=2*\trai cm]AA){\fontfamily{qag}\fontsize{9pt}{1pt}\selectfont\bfseries \,\,\, \href{https://www.facebook.com/vu.ngocphat.7/}{\tentacgia} \,\,\, };
+		\else %chẵn
+			%---kẻ
+			\draw[\maufoot, line width=2pt] ([xshift=-2*\trai cm+4pt]BB)--([xshift=\phai cm-3pt]AA);
+			%-----bên trái
+			\fill[fill=\maufoot, rounded corners=2mm] ([xshift=-2*\trai cm,yshift=0.25 cm]BB) rectangle +(3*\trai cm,-0.5cm);
+			%-----trang
+			\node[anchor=east,text=white,inner sep=0pt,xshift=0.75cm] at ([xshift=-2*\trai cm]BB) {\fontfamily{put}\bfseries\thepage};
+			%-----tên tg
+			\node[anchor=east,text=\maufoot,inner sep=0pt,fill=white] at ([xshift=-2*\trai cm]BB){\fontfamily{qag}\fontsize{9pt}{1pt}\selectfont\bfseries \,\,\, \href{https://www.facebook.com/vu.ngocphat.7/}{\tentacgia} \,\,\,};
+		\fi
 	\end{tikzpicture}%
 }
 %======================Head chapter theo note, fullwidth
@@ -312,7 +312,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 {\fontsize{16pt}{20pt}\selectfont\chaptername\, \thechapter.} %đánh số
 {1mm}
 {\fontchap\centering\MakeUppercase{#1}}
-[\vspace{0cm}]
+[\vspace{0cm}\global\sectionstartedfalse]
 %============================Mục lục - Chapter*
 \titleformat{name=\chapter,numberless}[display]
 {\fontsize{14pt}{16pt}\fontfamily{qag}\selectfont\bfseries\color{\mauCHUONG}} %định dạng chung
@@ -322,18 +322,27 @@ marginparwidth=\so cm, marginparsep=5mm,
 	\begin{tikzpicture}
 		%-----Nội dung
 		\node[inner sep=0pt,right] (ndchuong) at (0,0){\fontchap \MakeUppercase{#1}};
-%		%-----Đường kẻ ngang
-%		\begin{scope}
-%			\clip (0,-0.75) rectangle +(\textwidth,1.5);
-%			\draw[\mauchuong,line width=2pt] (ndchuong.south east)++(10pt,8pt) --++(\linewidth,0);
-%		\end{scope}
+		%		%-----Đường kẻ ngang
+		%		\begin{scope}
+		%			\clip (0,-0.75) rectangle +(\textwidth,1.5);
+		%			\draw[\mauchuong,line width=2pt] (ndchuong.south east)++(10pt,8pt) --++(\linewidth,0);
+		%		\end{scope}
 	\end{tikzpicture}
 }
 [
-\vspace{-3mm}
-%\thispagestyle{empty}
+	\vspace{-3mm}
+	%\thispagestyle{empty}
 ]
 %--------Đn Section---------------------------
+\newif\ifsectionstarted
+\sectionstartedfalse
+\newcommand{\sectionbreak}{%
+	\ifsectionstarted
+		\clearpage
+	\else
+		\global\sectionstartedtrue
+	\fi
+}
 %\titlespacing*{\section}{0cm}{0cm}{0cm}[0cm]
 \titleformat
 {\section}
@@ -385,19 +394,19 @@ marginparwidth=\so cm, marginparsep=5mm,
 %~~~~~~~~~~~~~~~~~~~~~
 \renewcommand*\l@part[2]{%
 	\ifnum \c@tocdepth >-2\relax
-	\addpenalty{-\@highpenalty}%
-	\addvspace{10pt \@plus\p@}%
-	\setlength\@tempdima{3em}%
-	\begingroup
-	\hypersetup{linkcolor=violet}
-	\tikz[remember picture, overlay]{
-		\fill[\mauPHAN] (0,0) rectangle +(\textwidth,1);
-		\draw (0,0.5) node[right=5pt]
-		{\color{white}\fontsize{16pt}{1pt}\fontfamily{qag}\selectfont\bfseries  {\scshape Phần} #1};
-	}
-	\par\smallskip
-	\penalty\@highpenalty
-	\endgroup
+		\addpenalty{-\@highpenalty}%
+		\addvspace{10pt \@plus\p@}%
+		\setlength\@tempdima{3em}%
+		\begingroup
+		\hypersetup{linkcolor=violet}
+		\tikz[remember picture, overlay]{
+			\fill[\mauPHAN] (0,0) rectangle +(\textwidth,1);
+			\draw (0,0.5) node[right=5pt]
+			{\color{white}\fontsize{16pt}{1pt}\fontfamily{qag}\selectfont\bfseries  {\scshape Phần} #1};
+		}
+		\par\smallskip
+		\penalty\@highpenalty
+		\endgroup
 	\fi
 }
 %------------------------
@@ -445,7 +454,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 \theoremseparator {.} % Ngăn cách
 \newtheorem{dn}{\color{\maudn}\faBolt\, Định nghĩa}[section]
 %===================================ĐNghĩa
-\theoremstyle{plain} %
+\theoremstyle{immini} %
 \theoremheaderfont{\fontfamily{put}\bfseries} %đầu
 \theorembodyfont{\normalfont} % thân
 \theoremseparator {.} % Ngăn cách
@@ -475,16 +484,16 @@ marginparwidth=\so cm, marginparsep=5mm,
 \newenvironment{note}
 {\begin{tcolorbox}
 		[enhanced jigsaw,breakable,pad at break*=1mm,
-		opacityback=0,boxrule=0pt,frame hidden,
-		left=8mm, right=0pt, bottom=0pt, top=0pt,
-		before skip=1mm,
-		after skip=1mm,
-		underlay unbroken and first={
-			\draw ([xshift=0.3cm,yshift=-0.32cm]interior.north west) node[\mauly]{\large\bfseries \faExclamationTriangle};
-		},
-		fontupper=\it,
+			opacityback=0,boxrule=0pt,frame hidden,
+			left=8mm, right=0pt, bottom=0pt, top=0pt,
+			before skip=1mm,
+			after skip=1mm,
+			underlay unbroken and first={
+					\draw ([xshift=0.3cm,yshift=-0.32cm]interior.north west) node[\mauly]{\large\bfseries \faExclamationTriangle};
+				},
+			fontupper=\it,
 		]}
-	{\end{tcolorbox}}
+		{\end{tcolorbox}}
 %\let\mynote\note
 %\renewcommand{\note}{\mynote{\bfseries\color{\mauly}Lưu ý:}} 
 %---------------Dạng toán
@@ -509,41 +518,41 @@ marginparwidth=\so cm, marginparsep=5mm,
 % 		\setcounter{bt}{0}
 % }
 \newtcolorbox{dang}[1]{
-	fonttitle=\fontfamily{qag}\bfseries,%fontupper=\itshape,
-	breakable, 
-	enhanced jigsaw, %nâng cao
-	%	frame hidden, opacityback=0,
-	colbacktitle=cyan!20!white,
-	coltitle=\maubai,
-	colframe=\maudang,
-	colback=white,
-	sharp corners,
-	before skip=3mm,after skip=3mm,
-	left=2mm,right=2mm,top=2mm,bottom=2mm,
-	underlay unbroken and first={
-		\def\kctrai{.5}
-		\def\daikhung{1}
-		%--Nền số section
-		\fill[cyan] 
-		([xshift=\kctrai cm,yshift=0.12cm+0.1cm]title.north west) coordinate (bai1)%trên trái
-		--++(\daikhung,0) coordinate (bai2)%trên phải
-		[rounded corners=6pt]--++(0,-0.6) coordinate (bai3)%dưới phải
-		--++(-\daikhung,0) coordinate (bai4)%dưới trái
-		[rounded corners=0pt]--cycle
-		;
-		%--Bóng góc trái trên của khung
-		\fill[gray!50] (bai1)--++(-0.2,-0.15)--++(0.2,0)--cycle;
-		%--Bài và số bài
-		\node[circle,draw=white,fill=\maudang, line width=1pt, inner sep=3pt,text=white] (SOBAI) at ([yshift=1pt]$(bai4)!0.5!(bai3)$) {\fontsize{12.5pt}{1pt}\fontfamily{put}\selectfont\bfseries \thedang};
-		% \draw ([yshift=-1.5pt]SOBAI.west) node[left,myblue,scale=1.2] {\damEX{Dạng} \,};	
-	},
-	title={%\faFolderOpen\ Dạng~\stepcounter{dang}\thedang.\ 
+fonttitle=\fontfamily{qag}\bfseries,%fontupper=\itshape,
+breakable,
+enhanced jigsaw, %nâng cao
+%	frame hidden, opacityback=0,
+colbacktitle=cyan!20!white,
+coltitle=\maubai,
+colframe=\maudang,
+colback=white,
+sharp corners,
+before skip=3mm,after skip=3mm,
+left=2mm,right=2mm,top=2mm,bottom=2mm,
+underlay unbroken and first={
+\def\kctrai{.5}
+\def\daikhung{1}
+%--Nền số section
+\fill[cyan]
+([xshift=\kctrai cm,yshift=0.12cm+0.1cm]title.north west) coordinate (bai1)%trên trái
+--++(\daikhung,0) coordinate (bai2)%trên phải
+[rounded corners=6pt]--++(0,-0.6) coordinate (bai3)%dưới phải
+--++(-\daikhung,0) coordinate (bai4)%dưới trái
+[rounded corners=0pt]--cycle
+;
+%--Bóng góc trái trên của khung
+\fill[gray!50] (bai1)--++(-0.2,-0.15)--++(0.2,0)--cycle;
+%--Bài và số bài
+\node[circle,draw=white,fill=\maudang, line width=1pt, inner sep=3pt,text=white] (SOBAI) at ([yshift=1pt]$(bai4)!0.5!(bai3)$) {\fontsize{12.5pt}{1pt}\fontfamily{put}\selectfont\bfseries \thedang};
+% \draw ([yshift=-1.5pt]SOBAI.west) node[left,myblue,scale=1.2] {\damEX{Dạng} \,};	
+},
+title={%\faFolderOpen\ Dạng~\stepcounter{dang}\thedang.\ 
 		\hspace*{1.5cm}\parbox{\textwidth-2.75cm}{#1}\stepcounter{dang}}%
-	\addcontentsline{toc}{subsection}{\sffamily \faFolderOpenO \,\, Dạng~\thedang. #1}
-	\setcounter{subsubsection}{0}
-		\setcounter{vd}{0}
-		\setcounter{ex}{0}
-		\setcounter{bt}{0}
+\addcontentsline{toc}{subsection}{\sffamily \faFolderOpenO \,\, Dạng~\thedang. #1}
+\setcounter{subsubsection}{0}
+\setcounter{vd}{0}
+\setcounter{ex}{0}
+\setcounter{bt}{0}
 }
 %====================
 \setlength{\parindent}{0pt} %không thụt đầu dòng
@@ -553,23 +562,23 @@ marginparwidth=\so cm, marginparsep=5mm,
 \font\damTT=ugqb8v at 18pt
 %================đn notenam
 \def\notename{
-		\begin{tikzpicture}[remember picture,overlay,>=stealth]
+	\begin{tikzpicture}[remember picture,overlay,>=stealth]
 		\checkoddpage\ifoddpage %nếu trang lẻ
-		%--tiêu đề phải
-		\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DD); 
-		%--
-		\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\trai cm-2pt]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=-\mepphai cm+3mm]current page.north east);
-		\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
-			\includegraphics[width=4.5cm]{logo/logo.jpg}		
-		};	
+			%--tiêu đề phải
+			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DD);
+			%--
+			\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\trai cm-2pt]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=-\mepphai cm+3mm]current page.north east);
+			\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
+				\includegraphics[width=4.5cm]{logo/logo.jpg}
+			};
 		\else
-		%--tiêu đề phải
-		\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DD); 
-		%--
-		\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\phai cm-2pt]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=\mepphai cm-3mm]current page.north west);
-		\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
-			\includegraphics[width=4.5cm]{logo/logo.jpg}		
-		};
+			%--tiêu đề phải
+			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DD);
+			%--
+			\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\phai cm-2pt]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=\mepphai cm-3mm]current page.north west);
+			\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
+				\includegraphics[width=4.5cm]{logo/logo.jpg}
+			};
 		\fi
 		%\draw (thanhta.south) node[below=0pt,xscale=0.8]{\small\normalfont\color{\mauname} Sưu tầm \& Biên tập};
 		%---note
@@ -596,31 +605,33 @@ marginparwidth=\so cm, marginparsep=5mm,
 %FULL WIDTH
 \def\FULLWIDTH{
 	\newpage
+	\global\sectionstartedfalse
 	\fancyhead[LO,RE]{\headmucluc}
 	\def\notename{}
 	\newgeometry{top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\phai cm}
 }
 \def\NOTE{
 	\newpage
+	\global\sectionstartedfalse
 	\fancyhead[LO,RE]{\myfancyhead}
 	\def\notename{
 		\begin{tikzpicture}[remember picture,overlay,>=stealth]
 			\checkoddpage\ifoddpage %nếu trang lẻ
-			%--tiêu đề phải
-			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DD); 
-			%--
-			\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\trai cm-2pt]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=-\mepphai cm+3mm]current page.north east);
-			\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
-				\includegraphics[width=4.5cm]{logo/logo.jpg}		
-			};	
+				%--tiêu đề phải
+				\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=-\phai cm-0.5*\leftnote cm+2.5mm]current page.north east) coordinate (DD);
+				%--
+				\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\trai cm-2pt]current page.north east) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=-\mepphai cm+3mm]current page.north east);
+				\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
+					\includegraphics[width=4.5cm]{logo/logo.jpg}
+				};
 			\else
-			%--tiêu đề phải
-			\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DD); 
-			%--
-			\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\phai cm-2pt]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=\mepphai cm-3mm]current page.north west);
-			\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
-				\includegraphics[width=4.5cm]{logo/logo.jpg}		
-			};
+				%--tiêu đề phải
+				\path ([yshift=-\tren cm+0.5*\topset cm-0.5cm,xshift=\phai cm+0.5*\leftnote cm-2.5mm]current page.north west) coordinate (DD);
+				%--
+				\fill[white] ([yshift=-\tren cm+0.5*\topset cm-5pt,xshift=\phai cm-2pt]current page.north west) rectangle ([yshift=\duoi cm-0.5*\botset cm-12cm,xshift=\mepphai cm-3mm]current page.north west);
+				\node[inner sep =0pt,anchor=north] (thanhta) at ([yshift=-2mm]DD) {
+					\includegraphics[width=4.5cm]{logo/logo.jpg}
+				};
 			\fi
 			%\draw (thanhta.south) node[below=0pt,xscale=0.8]{\small\normalfont\color{\mauname} Sưu tầm \& Biên tập};
 			%---note
@@ -648,62 +659,62 @@ marginparwidth=\so cm, marginparsep=5mm,
 %===================đn name
 
 \newcommand{\name}[4]{
-%	\NOTE
+	%	\NOTE
 	\newpage
 	\setcounter{ex}{0}\setcounter{bt}{0}%\setcounter{EX}{0}
 	\boldmath\fontfamily{qag}\selectfont\color{\mauname}
-\hoten \dotfill {\fontsize{10}{11}\selectfont \ngaylamde}
+	\hoten \dotfill {\fontsize{10}{11}\selectfont \ngaylamde}
 	\begin{tcolorbox}[boxrule=0.7pt,arc=0mm,breakable,colframe=\mauSO,colback=\mauname!2,before skip=2mm,after skip=2mm]\color{\mauname}
-		\imminiL{
-	\begin{center}
-		%%---
-		{\damTT\color{\mauSO} \MakeUppercase{#1}}\\[1pt]
-		{\dam\color{\mauSO} \MakeUppercase{#2} -- ĐỀ \stepcounter{deso}\thedeso}\\[1pt]
-		% {\dam \MakeUppercase{#2}}\\[1pt]
-		{\dam\color{\mauSO} \MakeUppercase{#3}}\\[1pt]
-		{\fontsize{10}{10}\selectfont \textit{#4}}\\[1pt]
-		% \includegraphics[width=2cm]{QRcode/\QRde.png}\\[-1mm]
-	\end{center}
-		}{\includegraphics[width=3.5cm]{logo/logo.jpg}}
+		% \imminiL{
+			\begin{center}
+				%%---
+				{\damTT\color{\mauSO} \MakeUppercase{#1}}\\[1pt]
+				{\dam\color{\mauSO} \MakeUppercase{#2} -- ĐỀ \stepcounter{deso}\thedeso}\\[1pt]
+				% {\dam \MakeUppercase{#2}}\\[1pt]
+				{\dam\color{\mauSO} \MakeUppercase{#3}}\\[1pt]
+				{\fontsize{10}{10}\selectfont \textit{#4}}\\[1pt]
+				% \includegraphics[width=2cm]{QRcode/\QRde.png}\\[-1mm]
+			\end{center}
+		% }{\includegraphics[width=3.5cm]{logo/logo.jpg}}
 	\end{tcolorbox}
 	%%--- Phần note đầu đề
 	\notename
-% \vspace*{0.5cm}
+	% \vspace*{0.5cm}
 	\addcontentsline{toc}{section}{\indamm{Đề \thedeso: #1 --- #3}} % đưa MT vào mục lục
 }
 \let\oldname\name
 \newcommand\tatsode{
 	\renewcommand{\name}[4]{
-%	\NOTE
-%	\newpage
-	\setcounter{ex}{0}\setcounter{bt}{0}%\setcounter{EX}{0}
-	\boldmath\fontfamily{qag}\selectfont\color{\mauname}
-\hoten \dotfill {\fontsize{10}{11}\selectfont \ngaylamde}
-	\begin{tcolorbox}[boxrule=0.7pt,arc=0mm,breakable,colframe=\mauSO,colback=\mauname!2,before skip=2mm,after skip=2mm]\color{\mauname}
-		\imminiL{
-	\begin{center}
-		%%---
-		{\damTT\color{\mauSO} \MakeUppercase{##1}}\\[1pt]
-		{\dam\color{\mauSO} \MakeUppercase{##2} \stepcounter{deso}}\\[1pt]
-		% {\dam \MakeUppercase{##2}}\\[1pt]
-		{\dam\color{\mauSO} \MakeUppercase{##3}}\\[1pt]
-		{\fontsize{10}{10}\selectfont \textit{##4}}\\[1pt]
-		% \includegraphics[width=2cm]{QRcode/\QRde.png}\\[-1mm]
-	\end{center}
-		}{\includegraphics[width=4.5cm]{logo/logo.jpg}}
-		
-	\end{tcolorbox}
-	%%--- Phần note đầu đề
-	\notename
-\vspace*{0.5cm}
-	\addcontentsline{toc}{section}{\hspace{-1cm}\indamm{Đề \thedeso: ##2 --- ##3}} % đưa MT vào mục lục
-}
+		%	\NOTE
+		%	\newpage
+		\setcounter{ex}{0}\setcounter{bt}{0}%\setcounter{EX}{0}
+		\boldmath\fontfamily{qag}\selectfont\color{\mauname}
+		\hoten \dotfill {\fontsize{10}{11}\selectfont \ngaylamde}
+		\begin{tcolorbox}[boxrule=0.7pt,arc=0mm,breakable,colframe=\mauSO,colback=\mauname!2,before skip=2mm,after skip=2mm]\color{\mauname}
+			\imminiL{
+				\begin{center}
+					%%---
+					{\damTT\color{\mauSO} \MakeUppercase{##1}}\\[1pt]
+					{\dam\color{\mauSO} \MakeUppercase{##2} \stepcounter{deso}}\\[1pt]
+					% {\dam \MakeUppercase{##2}}\\[1pt]
+					{\dam\color{\mauSO} \MakeUppercase{##3}}\\[1pt]
+					{\fontsize{10}{10}\selectfont \textit{##4}}\\[1pt]
+					% \includegraphics[width=2cm]{QRcode/\QRde.png}\\[-1mm]
+				\end{center}
+			}{\includegraphics[width=4.5cm]{logo/logo.jpg}}
+
+		\end{tcolorbox}
+		%%--- Phần note đầu đề
+		\notename
+		\vspace*{0.5cm}
+		\addcontentsline{toc}{section}{\hspace{-1cm}\indamm{Đề \thedeso: ##2 --- ##3}} % đưa MT vào mục lục
+	}
 }
 \newcommand\batsode{\let\name\oldname}
 %--Sang trang 
 \BeforeBeginEnvironment{name}{
 	\ifnum\the\value{deso}>0
-	\newpage
+		\newpage
 	\fi
 }
 %%---Đánh số trang
@@ -714,6 +725,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 %}
 %---------
 \def\chap#1{
+	\global\sectionstartedfalse
 	\begin{center}
 		\fontchap\color{\mauCHUONG} #1
 	\end{center}
@@ -735,13 +747,13 @@ marginparwidth=\so cm, marginparsep=5mm,
 		\inputansboxold{##1}{##2}
 	}
 	\renewcommand{\indapan}[2]{
-	% \addcontentsline{toc}{subsection}{\sf Bảng đáp án} % đưa MT vào mục lục
-	% \begin{center}
-	% 	\begin{tikzpicture}%
-	% 		\node[thick,scale=1,fill=\mauEX!2,draw=\maufoot,minimum width=3.5cm,minimum height=0.1cm,rounded corners=2mm]{\fontfamily{qag}\fontsize{11}{11}\selectfont\bfseries\color{\mauEX} BẢNG ĐÁP ÁN};
-	% 	\end{tikzpicture}%
-	% \end{center}
-	\indapanold{##1}{##2}
+		% \addcontentsline{toc}{subsection}{\sf Bảng đáp án} % đưa MT vào mục lục
+		% \begin{center}
+		% 	\begin{tikzpicture}%
+		% 		\node[thick,scale=1,fill=\mauEX!2,draw=\maufoot,minimum width=3.5cm,minimum height=0.1cm,rounded corners=2mm]{\fontfamily{qag}\fontsize{11}{11}\selectfont\bfseries\color{\mauEX} BẢNG ĐÁP ÁN};
+		% 	\end{tikzpicture}%
+		% \end{center}
+		\indapanold{##1}{##2}
 	}
 }
 %---Ẩn bảng ĐA
@@ -751,77 +763,81 @@ marginparwidth=\so cm, marginparsep=5mm,
 }
 %---Dòng chấm từng câu
 \newcommand{\dongchamEX}[1]{
-%	\hideansEX{ex}
+	%	\hideansEX{ex}
 	\anLG
 	\AfterEndEnvironment{ex}{%
 		\foreach \cauEX/\dongEX in {#1}{
-			\ifnum\dongEX=0
-			\else
-			\ifnum\the\value{ex}=\cauEX
-			\par\noindent\loigiaiEXS\par
-			\dotlineEX{\dongEX}
-			\fi
-			\fi
-		}
+				\ifnum\dongEX=0
+				\else
+					\ifnum\the\value{ex}=\cauEX
+						\par\noindent\loigiaiEXS\par
+						\dotlineEX{\dongEX}
+					\fi
+				\fi
+			}
 	}
 }
 %---Dòng chấm nhiều câu
 \newcommand{\dongchamEXS}[2]{
-%	\hideansEX{ex}
+	%	\hideansEX{ex}
 	\anLG
 	\AfterEndEnvironment{ex}{%
 		\foreach \cauEX in {#1}{
-			\ifnum#2=0
-			\else
-			\ifnum\the\value{ex}=\cauEX
-			\par\noindent\loigiaiEXS\par
-			\dotlineEXS{#2}
-			\fi
-			\fi
-		}
+				\ifnum#2=0
+				\else
+					\ifnum\the\value{ex}=\cauEX
+						\par\noindent\loigiaiEXS\par
+						\dotlineEXS{#2}
+					\fi
+				\fi
+			}
 	}
 }
 %---Dòng chấm từng câu theo đề
 \newcommand{\DEdongchamEX}[2]{
-%	\hideansEX{ex}
+	%	\hideansEX{ex}
 	\anLG
 	\AfterEndEnvironment{ex}{%
 		\foreach \cauEX/\dongEX in {#2}{
-			\ifnum\dongEX=0
-			\else
-			\ifnum\the\value{deso}=#1
-			\ifnum\the\value{ex}=\cauEX
-			\par\noindent\loigiaiEXS\par
-			\dotlineEX{\dongEX}
-			\fi
-			\fi
-			\fi
-		}
+				\ifnum\dongEX=0
+				\else
+					\ifnum\the\value{deso}=#1
+						\ifnum\the\value{ex}=\cauEX
+							\par\noindent\loigiaiEXS\par
+							\dotlineEX{\dongEX}
+						\fi
+					\fi
+				\fi
+			}
 	}
 }
 %---Dòng chấm nhiều câu theo đề
 \newcommand{\DEdongchamEXS}[3]{
-%	\hideansEX{ex}
+	%	\hideansEX{ex}
 	\anLG
 	\AfterEndEnvironment{ex}{%
 		\foreach \cauEX in {#2}{
-			\ifnum#3=0
-			\else
-			\ifnum\the\value{deso}=#1
-			\ifnum\the\value{ex}=\cauEX
-			\par\noindent\loigiaiEXS\par
-			\dotlineEX{#3}
-			\fi
-			\fi
-			\fi
-		}
+				\ifnum#3=0
+				\else
+					\ifnum\the\value{deso}=#1
+						\ifnum\the\value{ex}=\cauEX
+							\par\noindent\loigiaiEXS\par
+							\dotlineEX{#3}
+						\fi
+					\fi
+				\fi
+			}
 	}
 }
 %---Ẩn LG
+\newif\ifkeepenvtogether
+\keepenvtogetherfalse
+\AddToHook{env/longtable/before}{\ifkeepenvtogether\par\noindent\begin{minipage}{\linewidth}\fi}
+\AddToHook{env/longtable/after}{\ifkeepenvtogether\end{minipage}\par\fi}
 \let\oldTrueEX\TrueEX
 \let\oldloigiai\loigiai
 \let\oldendloigiai\endloigiai
-\newcommand{\anLG}{	
+\newcommand{\anLG}{
 	% \renewcommand{\loigiai}[1]{	}%\
 	\RenewEnviron{loigiai}{}
 	% \chooseNSA
@@ -830,11 +846,15 @@ marginparwidth=\so cm, marginparsep=5mm,
 	\renewcommand{\writekeyTFone}{\gdef\TrueX{}\gdef\FalseX{}}
 	\renewcommand{\writekeyTF}{&&}
 	\def\kindSA{oly}
+	% \keepenvtogethertrue % Cho phép bảng (longtable, choiceTF) ngắt qua hai trang
+	\keepenvtogetherfalse
+	\raggedbottom
 }
 %---Hiện LG
 \newcommand{\hienLG}{
+	\keepenvtogetherfalse
 	\renewcommand{\TrueEX}{\oldTrueEX}
-	
+
 	\let\loigiai\oldloigiai
 	\let\endloigiai\oldendloigiai
 	%---
@@ -844,7 +864,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 	\renewcommand{\writekeyTF}{%
 		&\centering\leavevmode\TrueX%
 		&\parbox[t]{\linewidth}{\centering\leavevmode\FalseX}%
-			\gdef\TrueX{}\gdef\FalseX{\tickF}%
+		\gdef\TrueX{}\gdef\FalseX{\tickF}%
 	}
 	\def\kindSA{ShowSAKeyLG}
 	\showanswers
@@ -862,7 +882,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 		{\circled{\textbf{\damEX\color{\mauDA}\Alph{dapan}}}} \ignorespaces}
 	%---Chọn đáp án
 	\renewcommand{\circEX}[2][fill=\mauTrue!3,draw=\mauTrue]{%
-	\tikz[baseline=(char.base)]{\node[shape=circle,inner sep=1pt,##1] (char) {\color{red}##2};}}
+		\tikz[baseline=(char.base)]{\node[shape=circle,inner sep=1pt,##1] (char) {\color{red}##2};}}
 }
 %----
 \def\khongkhoanhtrondapan{
@@ -872,7 +892,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 		{\textbf{\damEX\color{\mauDA}\Alph{dapan}.}} \ignorespaces}
 	%---Chọn đáp án
 	\renewcommand{\circEX}[2][fill=\mauTrue!3,draw=\mauTrue]{%
-	\tikz[baseline=(char.base)]{\node[shape=circle,inner sep=1pt,##1] (char) {\color{red}##2};}}
+		\tikz[baseline=(char.base)]{\node[shape=circle,inner sep=1pt,##1] (char) {\color{red}##2};}}
 }
 %=============ĐN HIỆN CÂU EX CẦN THIẾT if
 \newcommand{\hienEXS}[2]{
@@ -884,28 +904,28 @@ marginparwidth=\so cm, marginparsep=5mm,
 	\RenewEnviron{ex}{
 		\stepcounter{ex}%
 		\ifnum\value{ex}<\socuoi
-		\ifnum\value{ex}>\sodau
-		\par%
-		\begin{EX}
-			\BODY% 
-		\end{EX}
-		\fi\fi
+			\ifnum\value{ex}>\sodau
+				\par%
+				\begin{EX}
+					\BODY% 
+				\end{EX}
+			\fi\fi
 	}
 	%
 	\AtEndEnvironment{name}{\setcounter{EX}{#1-1}}
 	%
 	\AtEndEnvironment{EX}{
 		\ifnum\the\value{numTrue}=1
-		\scantokens{\begin{EXsol}A\end{EXsol}}
+			\scantokens{\begin{EXsol}A\end{EXsol}}
 		\fi
 		\ifnum\the\value{numTrue}=2
-		\scantokens{\begin{EXsol}B\end{EXsol}}
+			\scantokens{\begin{EXsol}B\end{EXsol}}
 		\fi
 		\ifnum\the\value{numTrue}=3
-		\scantokens{\begin{EXsol}C\end{EXsol}}
+			\scantokens{\begin{EXsol}C\end{EXsol}}
 		\fi
 		\ifnum\the\value{numTrue}=4
-		\scantokens{\begin{EXsol}D\end{EXsol}}
+			\scantokens{\begin{EXsol}D\end{EXsol}}
 		\fi
 		\setcounter{numTrue}{0}
 	}
@@ -913,15 +933,15 @@ marginparwidth=\so cm, marginparsep=5mm,
 %%%%%%%%%%%%%%%%%%%%%%%
 \renewcommand{\shortansfix}[2][]{%
 	\ifthenelse{\equal{#1}{0}}{}
-		{\ifthenelse{\equal{#1}{}}
-			{\par\noindent\hfill\oKQ{\widthSA}}
-			{\ifthenelse{\equal{#1}{oly}}
-				{\par \noindent\hfill\oKQ[oly]{4}}
-				{\ifthenelse{\equal{#1}{...}}
-					{\par\noindent\hfill\oKQ[...]{\widthSA}}
-					{\par\noindent\hfill\oKQ{#1}}}}%
+	{\ifthenelse{\equal{#1}{}}
+		{\par\noindent\hfill\oKQ{\widthSA}}
+		{\ifthenelse{\equal{#1}{oly}}
+			{\par \noindent\hfill\oKQ[oly]{4}}
+			{\ifthenelse{\equal{#1}{...}}
+				{\par\noindent\hfill\oKQ[...]{\widthSA}}
+				{\par\noindent\hfill\oKQ{#1}}}}%
 		\ifInList{\hspace{-1mm}}{\par}%
-		}%
+	}%
 }
 
 %-----------------------------Mục con = subsub
@@ -931,7 +951,7 @@ marginparwidth=\so cm, marginparsep=5mm,
 	{%\setcounter{bt}{0}\setcounter{vd}{0}\setcounter{ex}{0}
 		%\fontsize{13pt}{15pt}\selectfont
 		%		\color{violet!70!black}\sffamily
-		\bfseries\sffamily\bfseries\hspace*{0mm}\themuccon.\  
+		\bfseries\sffamily\bfseries\hspace*{0mm}\themuccon.\
 		#1}
 }
 %----------------------------------------------------
@@ -940,18 +960,18 @@ marginparwidth=\so cm, marginparsep=5mm,
 \newenvironment{boxdn}
 {\begin{tcolorbox}
 		[enhanced jigsaw,breakable,pad at break*=1mm,
-		colback=cyan!2,
-		%standard jigsaw, 
-		opacityback=0, %ko nền
-		boxrule=0pt,frame hidden, left=0.7cm, right=0pt, bottom=2pt, top=0pt,
-		borderline west={1mm}{0.5cm}{cyan},
-		overlay={
-			\fill[fill=cyan!20,draw=none] ([xshift=0.6cm]interior.north west) rectangle (interior.south east)
-			;
-		}
-		\setcounter{muccon}{0}
+			colback=cyan!2,
+			%standard jigsaw, 
+			opacityback=0, %ko nền
+			boxrule=0pt,frame hidden, left=0.7cm, right=0pt, bottom=2pt, top=0pt,
+			borderline west={1mm}{0.5cm}{cyan},
+			overlay={
+					\fill[fill=cyan!20,draw=none] ([xshift=0.6cm]interior.north west) rectangle (interior.south east)
+					;
+				}
+			\setcounter{muccon}{0}
 		]}%0mm lề trái
-	{\end{tcolorbox}}
+		{\end{tcolorbox}}
 %===============================================
 \theoremstyle{nonumberbreak} % ko đánh số
 \theoremheaderfont{\sffamily\bfseries} %tên
@@ -970,17 +990,17 @@ marginparwidth=\so cm, marginparsep=5mm,
 	,boxrule=0.4mm,
 	coltext=mauB,
 	attach boxed title to top center=
-	{yshift=-0.1mm-\tcboxedtitleheight/2,yshifttext=2mm-\tcboxedtitleheight/2},
+		{yshift=-0.1mm-\tcboxedtitleheight/2,yshifttext=2mm-\tcboxedtitleheight/2},
 	varwidth boxed title*=-3cm,
 	boxed title style={boxrule=0.3mm,
-		frame code={ \path[tcb fill frame] ([xshift=-4mm]frame.west)
-			-- (frame.north west) -- (frame.north east) -- ([xshift=4mm]frame.east)
-			-- (frame.south east) -- (frame.south west) -- cycle; },
-		interior code={ \path[tcb fill interior] ([xshift=-2mm]interior.west)
-			-- (interior.north west) -- (interior.north east)
-			-- ([xshift=2mm]interior.east) -- (interior.south east) -- (interior.south west)
-			-- cycle;} 
-	},
+			frame code={ \path[tcb fill frame] ([xshift=-4mm]frame.west)
+					-- (frame.north west) -- (frame.north east) -- ([xshift=4mm]frame.east)
+					-- (frame.south east) -- (frame.south west) -- cycle; },
+			interior code={ \path[tcb fill interior] ([xshift=-2mm]interior.west)
+					-- (interior.north west) -- (interior.north east)
+					-- ([xshift=2mm]interior.east) -- (interior.south east) -- (interior.south west)
+					-- cycle;}
+		},
 	fonttitle=\fontsize{10}{0}
 	\bfseries,
 	fontupper=\fontsize{10}{0},
@@ -1022,57 +1042,90 @@ marginparwidth=\so cm, marginparsep=5mm,
 \def\iconVD{\faCubes}
 \def\iconCV{{\color{myblue}\faCubes}}
 
-\newcommand{\dongcham}[1]{
-	\ifthenelse{\equal{#1}{0}}
-	{.\dotfill}
-	{\ifthenelse{\equal{#1}{1}}{.\dotfill}
-	{\def\sod{#1}
-	\pgfmathsetmacro{\sodong}{\sod -1} 
-	\foreach \dotline in{1,...,\sodong}
-		{\noindent{.\dotfill}\\[1mm]
-		}\noindent{.\dotfill}%\\[-4mm]
-	}
-}
+%---Tùy chọn bật/tắt \dongcham đồng loạt theo môi trường (vd, bt, ex)
+\def\lastenvdongcham{other}
+\AddToHook{env/vd/begin}{\gdef\lastenvdongcham{vd}}
+\AddToHook{env/vd/after}{\gdef\lastenvdongcham{vd}}
+\AddToHook{env/bt/begin}{\gdef\lastenvdongcham{bt}}
+\AddToHook{env/bt/after}{\gdef\lastenvdongcham{bt}}
+\AddToHook{env/ex/begin}{\gdef\lastenvdongcham{ex}}
+\AddToHook{env/ex/after}{\gdef\lastenvdongcham{ex}}
+
+\newif\ifdongchamVD \dongchamVDtrue
+\newif\ifdongchamBT \dongchamBTtrue
+\newif\ifdongchamEX \dongchamEXtrue
+
+\newcommand{\andongchamVD}{\dongchamVDfalse}
+\newcommand{\hiendongchamVD}{\dongchamVDtrue}
+\newcommand{\andongchamBT}{\dongchamBTfalse}
+\newcommand{\hiendongchamBT}{\dongchamBTtrue}
+\newcommand{\andongchamEX}{\dongchamEXfalse}
+\newcommand{\hiendongchamEX}{\dongchamEXtrue}
+\newcommand{\andongchamBTEX}{\dongchamBTfalse\dongchamEXfalse}
+\newcommand{\hiendongchamBTEX}{\dongchamBTtrue\dongchamEXtrue}
+\newcommand{\andongchamALL}{\dongchamVDfalse\dongchamBTfalse\dongchamEXfalse}
+\newcommand{\hiendongchamALL}{\dongchamVDtrue\dongchamBTtrue\dongchamEXtrue}
+
+\newcommand{\dongcham}[1]{%
+	\def\showdcflag{1}%
+	\ifthenelse{\equal{\lastenvdongcham}{vd}}{\ifdongchamVD\else\def\showdcflag{0}\fi}{}%
+	\ifthenelse{\equal{\lastenvdongcham}{bt}}{\ifdongchamBT\else\def\showdcflag{0}\fi}{}%
+	\ifthenelse{\equal{\lastenvdongcham}{ex}}{\ifdongchamEX\else\def\showdcflag{0}\fi}{}%
+	\ifnum\showdcflag=1\relax
+		\par\noindent\begin{minipage}{\linewidth}%
+		\vspace*{4mm}%
+		\ifthenelse{\equal{#1}{0}}%
+		{.\dotfill}%
+		{\ifthenelse{\equal{#1}{1}}{.\dotfill}%
+			{\def\sod{#1}%
+				\pgfmathsetmacro{\sodong}{\sod -1}%
+				\foreach \dotline in{1,...,\sodong}%
+					{\noindent{.\dotfill}\\[2mm]}%
+				\noindent{.\dotfill}%
+			}%
+		}%
+		\end{minipage}\par\vspace{2.5mm}%
+	\fi
 }
 \newcommand{\cham}[1]{
 	\def\sod{#1}
-	\pgfmathsetmacro{\sodong}{2*\sod -1} 
+	\pgfmathsetmacro{\sodong}{2*\sod -1}
 	\columnsep=10pt
 	\vspace*{-3.5mm}
 	\begin{multicols}{2}
 		\foreach \dotline in{1,...,\sodong}
-		{\noindent\color{gray}{\dotfill}\\[1mm]
-		}\noindent\color{gray}{\dotfill}\\[-4mm]
+			{\noindent\color{gray}{\dotfill}\\[1mm]
+			}\noindent\color{gray}{\dotfill}\\[-4mm]
 	\end{multicols}
 }
 
 \def\TNTF{
-    {\bfseries Phần II. Trong mỗi ý a), b), c) và d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+	{\bfseries Phần II. Trong mỗi ý a), b), c) và d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
 }
 \def\TN{
-    {\bfseries Phần I. Mỗi câu hỏi học sinh chọn một trong bốn phương án A, B, C, D.}
+	{\bfseries Phần I. Mỗi câu hỏi học sinh chọn một trong bốn phương án A, B, C, D.}
 }
 \def\TNSA{
-    {\bfseries Phần III. Học sinh điền kết quả vào ô trống.}
+	{\bfseries Phần III. Học sinh điền kết quả vào ô trống.}
 }
 \def\BTTL{
-    \begin{center}
-        \fcolorbox{black}{white}{{\bfseries BÀI TẬP TỰ LUẬN TRẢ LỜI NGẮN}}
-    \end{center}
+	\begin{center}
+		\fcolorbox{black}{white}{{\bfseries BÀI TẬP TỰ LUẬN TRẢ LỜI NGẮN}}
+	\end{center}
 }
 \def\BTTF{
-    \begin{center}
-        \fcolorbox{black}{white}{{\bfseries BÀI TẬP TRẮC NGHIỆM ĐÚNG SAI}}
-    \end{center}
-%    \TNTF
+	\begin{center}
+		\fcolorbox{black}{white}{{\bfseries BÀI TẬP TRẮC NGHIỆM ĐÚNG SAI}}
+	\end{center}
+	%    \TNTF
 }
 \def\BTTN{
-    \begin{center}
-        \fcolorbox{black}{white}{{\bfseries BÀI TẬP TRẮC NGHIỆM 4 PHƯƠNG ÁN}}
-    \end{center}
+	\begin{center}
+		\fcolorbox{black}{white}{{\bfseries BÀI TẬP TRẮC NGHIỆM 4 PHƯƠNG ÁN}}
+	\end{center}
 }
 \def\TL{
-    {\bfseries Phần IV. Câu hỏi tự luận.}
+	{\bfseries Phần IV. Câu hỏi tự luận.}
 }
 
 \def\tickv{\faCheckCircleO~}
